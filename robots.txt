@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://waqar3oo.github.io/aasignaturehomes/sitemap.xml
