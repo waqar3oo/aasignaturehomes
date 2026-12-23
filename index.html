@@ -4,13 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png.b64">
-<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png.b64">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png.b64">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png.b64">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png.b64?v=2">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png.b64?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png.b64?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512x512.png.b64?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png.b64?v=2">
+<meta name="theme-color" content="#090909">
+<link rel="canonical" href="https://waqar3oo.github.io/aasignaturehomes/">
 <title>AA Signature Homes — Your Home. Your Vision. Our Signature.</title>
-<script>(function(){var m=location.hash.match(/^#\/(about|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)\/?$/);document.documentElement.setAttribute('data-route',m?m[1]:'home');})();</script>
+<script>(function(){var m=location.hash.match(/^#\/(about|privacy|terms|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)\/?$/);document.documentElement.setAttribute('data-route',m?m[1]:'home');})();</script>
 <meta name="description" content="AA Signature Homes — UK home renovation and design-and-build in London. House extensions, loft conversions, full house refurbishments, kitchens, bathrooms and bespoke joinery. Your Home. Your Vision. Our Signature.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AA Signature Homes">
+<meta property="og:title" content="AA Signature Homes — Your Home. Your Vision. Our Signature.">
+<meta property="og:description" content="UK home renovation and design-and-build in London — extensions, loft conversions, refurbishments, kitchens, bathrooms and bespoke joinery under one coordinated team.">
+<meta property="og:url" content="https://waqar3oo.github.io/aasignaturehomes/">
+<meta property="og:image" content="https://waqar3oo.github.io/aasignaturehomes/assets/hero-extension.jpg.b64">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AA Signature Homes — Your Home. Your Vision. Our Signature.">
+<meta name="twitter:description" content="UK home renovation and design-and-build in London — extensions, lofts, refurbishments, kitchens, bathrooms and bespoke joinery.">
+<meta name="twitter:image" content="https://waqar3oo.github.io/aasignaturehomes/assets/hero-extension.jpg.b64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1072,6 +1085,87 @@ a.prj-card[hidden]{display:none}
 .prj-label{align-self:flex-start;border:1px solid rgba(201,164,106,.5);border-radius:999px;padding:4px 12px;font-family:'Inter',var(--sans);font-size:12px;font-weight:600;letter-spacing:.03em;color:#7a5c2e;background:rgba(201,164,106,.08)}
 .prj-detail-title{max-width:16ch}
 @media(max-width:809.98px){.prj-filters{gap:8px}.prj-filters button{padding:9px 14px;font-size:13px}}
+
+/* ---------- FOOTER: professional rebuild (brand column + nav + contact + newsletter) ---------- */
+[id]{scroll-margin-top:20px}
+footer{background:radial-gradient(1100px 520px at 18% -10%,rgba(201,164,106,.14),rgba(201,164,106,0) 60%),linear-gradient(180deg,#0d0c0a 0%,#090909 42%);padding:84px 30px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(201,164,106,0),rgba(201,164,106,.65),rgba(201,164,106,0))}
+.foot-inner{gap:0}
+.foot-wm{bottom:-.32em;left:50%;font-size:min(196px,13.5cqw);line-height:.92;color:rgba(201,164,106,.075)}
+.foot-main{position:relative;z-index:2;display:grid;grid-template-columns:minmax(290px,1.4fr) .62fr 1fr 1.12fr;gap:clamp(36px,4.2vw,68px);align-items:start}
+.foot-brand .foot-logo{display:inline-flex;width:auto;height:auto}
+.foot-brand .foot-logo .aa-logo{width:222px;filter:none}
+.foot-tagline{margin-top:22px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:25px;line-height:1.3;color:var(--gold)}
+.foot-brand-desc{margin-top:14px;max-width:350px;font-family:'Inter',var(--sans);font-size:15px;line-height:1.7;color:#b9b1a1}
+.foot-brand .foot-socials{margin-top:26px}
+.foot-head{display:flex;align-items:center;gap:12px;font-family:'Inter',var(--sans);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:6px 0 22px}
+.foot-head::after{content:"";width:28px;height:1px;background:rgba(201,164,106,.55)}
+.foot-col nav{display:flex;flex-direction:column;align-items:flex-start}
+.foot-col .foot-link{padding:5px 0;font-size:15.5px;font-weight:400;letter-spacing:-.01em;color:#d9d2c3;transition:color .3s ease,transform .3s ease}
+.foot-col .foot-link:hover{color:var(--gold);transform:translateX(3px)}
+.foot-col .foot-link.is-active{color:#fff}
+.foot-col .foot-link:focus-visible,.foot-legal a:focus-visible,.foot-top:focus-visible,.foot-brand .foot-logo:focus-visible,.foot-cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+.foot-contact-list{display:flex;flex-direction:column;gap:20px}
+.foot-contact-list .k{display:block;font-family:'Inter',var(--sans);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8f8776;margin-bottom:5px}
+.foot-contact-list .v{font-family:var(--sans);font-size:17.5px;font-weight:500;letter-spacing:-.015em;line-height:1.4;color:#f4efe6;overflow-wrap:anywhere}
+a.v:hover{color:var(--gold)}
+.foot-cta{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:13px 22px;border:1px solid rgba(201,164,106,.7);border-radius:999px;font-family:var(--sans);font-size:15.5px;font-weight:500;letter-spacing:-.01em;color:#f4efe6;transition:background .3s ease,color .3s ease}
+.foot-cta:hover{background:var(--gold);color:#090909}
+.foot-news-band{position:relative;z-index:2;margin-top:64px;display:flex;align-items:center;justify-content:space-between;gap:44px;padding:36px 42px;border:1px solid rgba(201,164,106,.28);border-radius:20px;background:linear-gradient(120deg,rgba(201,164,106,.1),rgba(255,255,255,.03) 55%)}
+.foot-news-band h2{font-family:var(--sans);font-size:30px;font-weight:500;letter-spacing:-.025em;line-height:1.15;color:#f7f2e7}
+.foot-news-band h2 .serif{color:var(--gold)}
+.foot-news-band p{margin-top:9px;max-width:460px;font-family:'Inter',var(--sans);font-size:15px;line-height:1.65;color:#b9b1a1}
+.foot-news-right{flex:0 1 460px;width:100%}
+.foot-news-form{display:flex;gap:10px;width:100%}
+.foot-news-form input{flex:1;min-width:0;height:54px;padding:0 19px;border:1px solid rgba(255,255,255,.24);border-radius:12px;background:rgba(9,9,9,.55);font-size:15.5px;color:#fff}
+.foot-news-form input::placeholder{color:#9b937f}
+.foot-news-form input:focus{border-color:var(--gold)}
+.foot-news-form button{position:static;flex:none;width:auto;height:54px;min-height:54px;padding:0 26px;border-radius:12px;background:var(--gold);color:#090909;font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:-.01em;transition:background .3s ease}
+.foot-news-form button:hover{background:#dcbd8a}
+.foot-news-form button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.news-done{margin-top:12px;font-size:14px}
+.foot-bottom{margin-top:44px;gap:0}
+.foot-divider{background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(201,164,106,.4),rgba(255,255,255,.05))}
+.foot-bar{padding-top:26px;gap:20px;flex-wrap:wrap}
+.foot-copy{font-size:13.5px;font-weight:400;letter-spacing:0;color:#9b937f;white-space:normal}
+.foot-legal{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.foot-legal a{font-family:'Inter',var(--sans);font-size:13.5px;color:#c9c1ae;transition:color .3s ease}
+.foot-legal a:hover{color:var(--gold)}
+.foot-top{display:inline-flex;align-items:center;gap:7px;font-family:'Inter',var(--sans);font-size:13.5px;font-weight:500;color:#c9c1ae;min-height:36px;transition:color .3s ease}
+.foot-top:hover{color:var(--gold)}
+.foot-top svg{width:13px;height:13px}
+@media(max-width:1100px){
+  .foot-main{grid-template-columns:1.25fr .7fr 1fr}
+  .foot-contact-col{grid-column:1/-1}
+  .foot-contact-list{flex-direction:row;flex-wrap:wrap;gap:20px 52px}
+  .foot-cta{margin-top:24px}
+}
+@media(max-width:809.98px){
+  footer{padding:56px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-wm{display:block;font-size:24cqw;bottom:-.3em}
+  .foot-main{grid-template-columns:1fr 1fr;gap:44px 28px}
+  .foot-brand{grid-column:1/-1}
+  .foot-brand .foot-logo .aa-logo{width:196px}
+  .foot-tagline{font-size:23px}
+  .foot-contact-col{grid-column:1/-1}
+  .foot-contact-list{flex-direction:column;gap:18px}
+  .foot-news-band{flex-direction:column;align-items:stretch;gap:24px;margin-top:48px;padding:30px 24px}
+  .foot-news-band h2{font-size:26px}
+  .foot-news-right{flex:none}
+  .foot-bar{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(max-width:430px){
+  .foot-news-form{flex-direction:column}
+  .foot-news-form button{width:100%}
+  .foot-col .foot-link{font-size:15px}
+}
+/* legal pages */
+.legal{max-width:860px}
+.legal h2{font-family:var(--sans);font-size:26px;font-weight:500;letter-spacing:-.02em;margin:40px 0 12px}
+.legal h2:first-child{margin-top:0}
+.legal p{font-family:'Inter',var(--sans);font-size:16.5px;line-height:1.75;color:#575046}
+.legal p+p{margin-top:14px}
+.legal a{color:#7a5c2e;text-decoration:underline;text-underline-offset:3px}
 </style>
 <script>
 (function(){
@@ -1136,7 +1230,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
         <div>London, UK</div>
       </div>
       <div class="hero-line" aria-hidden="true"></div>
-      <h1 class="hero-title" id="heroTitle"><span class="ht-line">More Space.</span><span class="ht-line serif">Beautifully Built.</span></h1>
+      <h1 class="hero-title" id="heroTitle" tabindex="-1"><span class="ht-line">More Space.</span><span class="ht-line serif">Beautifully Built.</span></h1>
     </div>
     <div class="hero-bottom">
       <a class="h-cta" href="#/projects">Explore Our Work</a>
@@ -1194,25 +1288,25 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
         <h2 class="about-discover" data-abv="fade">One Team.</h2>
       </div>
     </div>
-    <div class="about-building" aria-hidden="true"><img src="assets/about-period-homes.jpg.b64" alt=""></div>
+    <div class="about-building" aria-hidden="true"><img src="assets/about-period-homes.jpg.b64" alt="" loading="lazy" decoding="async"></div>
     <div class="about-row">
       <div class="about-stack" data-abv="stack">
         <div class="ab-card"><div class="ab-card-in">
-          <div class="ab-card-media"><img src="assets/about-design.jpg.b64" alt="Architectural house plans being reviewed during design"></div>
+          <div class="ab-card-media"><img src="assets/about-design.jpg.b64" alt="Architectural house plans being reviewed during design" loading="lazy" decoding="async"></div>
           <div class="ab-card-body">
             <div class="ab-card-head"><span class="ab-card-title">Designed around you</span><span class="ab-card-num">01</span></div>
             <p>Planning and design shaped by how you actually live &mdash; not a standard package.</p>
           </div>
         </div></div>
         <div class="ab-card"><div class="ab-card-in">
-          <div class="ab-card-media"><img src="assets/about-build.jpg.b64" alt="Builders constructing a home extension"></div>
+          <div class="ab-card-media"><img src="assets/about-build.jpg.b64" alt="Builders constructing a home extension" loading="lazy" decoding="async"></div>
           <div class="ab-card-body">
             <div class="ab-card-head"><span class="ab-card-title">Built with care</span><span class="ab-card-num">02</span></div>
             <p>Construction coordinated under one team, so design intent survives the build.</p>
           </div>
         </div></div>
         <div class="ab-card"><div class="ab-card-in">
-          <div class="ab-card-media"><img src="assets/about-finish.jpg.b64" alt="Careful interior finishing and decorating"></div>
+          <div class="ab-card-media"><img src="assets/about-finish.jpg.b64" alt="Careful interior finishing and decorating" loading="lazy" decoding="async"></div>
           <div class="ab-card-body">
             <div class="ab-card-head"><span class="ab-card-title">Finished to the detail</span><span class="ab-card-num">03</span></div>
             <p>Snagging, finishing and handover treated as part of the craft, not an afterthought.</p>
@@ -1262,7 +1356,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="stats-col">
     <div class="stats-row">
       <div class="stat-card">
-        <img src="assets/stat-design.jpg.b64" alt="Interior design material finishes">
+        <img src="assets/stat-design.jpg.b64" alt="Interior design material finishes" loading="lazy" decoding="async">
         <div class="stat-content">
           <div class="stat-top">
             <div class="stat-count"><span class="stat-num ls1">01</span></div>
@@ -1272,7 +1366,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
         </div>
       </div>
       <div class="stat-card">
-        <img src="assets/stat-build.jpg.b64" alt="Timber framing during a home build">
+        <img src="assets/stat-build.jpg.b64" alt="Timber framing during a home build" loading="lazy" decoding="async">
         <div class="stat-content">
           <div class="stat-top">
             <div class="stat-count"><span class="stat-num">02</span></div>
@@ -1282,7 +1376,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
         </div>
       </div>
       <div class="stat-card light">
-        <img src="assets/stat-transform.jpg.b64" alt="Transformed home exterior with landscaped garden">
+        <img src="assets/stat-transform.jpg.b64" alt="Transformed home exterior with landscaped garden" loading="lazy" decoding="async">
         <div class="stat-content">
           <div class="stat-top">
             <div class="stat-count"><span class="stat-num">03</span></div>
@@ -1354,7 +1448,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
     </div>
     <div class="sr-panel" id="showreelPanel">
       <video id="showreelVideo" src="assets/showreel-relevant.mp4.b64" loop muted playsinline preload="none"></video>
-      <img class="sr-poster" src="assets/showreel-poster.jpg.b64" alt="Premium kitchen-diner extension interior">
+      <img class="sr-poster" src="assets/showreel-poster.jpg.b64" alt="Premium kitchen-diner extension interior" loading="lazy" decoding="async">
       <span class="sr-disc" aria-hidden="true"><svg viewBox="0 0 62 62"><path d="M 31 62 C 13.879 62 0 48.121 0 31 L 0 31 C 0 13.879 13.879 0 31 0 L 31 0 C 48.121 0 62 13.879 62 31 L 62 31 C 62 48.121 48.121 62 31 62 Z" fill="rgba(9,9,9,0.5)"/><path d="M 38.5 31 L 27.25 37.495 L 27.25 24.505 Z" fill="#ffffff"/></svg></span>
     </div>
   </div>
@@ -1541,7 +1635,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
           <label><span class="fl">Phone</span><input id="fPhone" type="tel" name="Phone" placeholder="Your UK number" autocomplete="tel"></label>
           <label><span class="fl">About your project</span><textarea id="fMsg" name="Message" placeholder="Extension, kitchen, full refurbishment…"></textarea></label>
           <button class="inq-submit" type="submit">Send Enquiry</button>
-          <div class="inq-done" id="formDone">Thank you &mdash; your enquiry has been received. We will be in touch shortly.</div>
+          <div class="inq-done" id="formDone">Thank you &mdash; your email app should now open with your enquiry ready to send to support@aasignaturehomes.uk. Just press send and we will be in touch shortly.</div>
         </form>
       </div>
     </div>
@@ -1555,7 +1649,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-about" data-page="about" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/about-period-homes.jpg.b64" alt="Photo of London period terraced homes">
+  <img class="pg-hero-bg" src="assets/about-period-homes.jpg.b64" alt="Photo of London period terraced homes" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -1649,7 +1743,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-services" data-page="services" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden">
+  <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -1732,7 +1826,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-process" data-page="process" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/process-poster.jpg.b64" alt="A kitchen extension transformation in progress">
+  <img class="pg-hero-bg" src="assets/process-poster.jpg.b64" alt="A kitchen extension transformation in progress" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -1810,7 +1904,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-contact" data-page="contact" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/inquiry-home.jpg.b64" alt="A transformed home exterior with garden and glass extension">
+  <img class="pg-hero-bg" src="assets/inquiry-home.jpg.b64" alt="A transformed home exterior with garden and glass extension" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -1877,7 +1971,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
           </select></label>
         <label><span class="fl">About your project</span><textarea id="cMsg" name="Message" placeholder="Extension, kitchen, full refurbishment&hellip;"></textarea></label>
         <button class="inq-submit" type="submit">Send Enquiry</button>
-        <div class="inq-done" id="contactDone">Thank you &mdash; your enquiry has been received. We will be in touch shortly.</div>
+        <div class="inq-done" id="contactDone">Thank you &mdash; your email app should now open with your enquiry ready to send to support@aasignaturehomes.uk. Just press send and we will be in touch shortly.</div>
       </form>
     </div>
   </div>
@@ -1904,7 +1998,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-service-house-extensions" data-page="services/house-extensions" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden">
+  <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2037,7 +2131,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-service-loft-conversions" data-page="services/loft-conversions" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights">
+  <img class="pg-hero-bg" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2170,7 +2264,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-service-full-house-refurbishments" data-page="services/full-house-refurbishments" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace">
+  <img class="pg-hero-bg" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2303,7 +2397,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-service-kitchens" data-page="services/kitchens" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating">
+  <img class="pg-hero-bg" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2436,7 +2530,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-service-bathrooms" data-page="services/bathrooms" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity">
+  <img class="pg-hero-bg" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2569,7 +2663,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-service-joinery" data-page="services/joinery" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers">
+  <img class="pg-hero-bg" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2702,7 +2796,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-projects" data-page="projects" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden">
+  <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2773,7 +2867,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 <main class="page" id="page-project-detail" data-page="project-detail" hidden>
  <div class="pg-hero">
-  <img class="pg-hero-bg" id="prjHeroImg" src="assets/hero-extension.jpg.b64" alt="">
+  <img class="pg-hero-bg" id="prjHeroImg" src="assets/hero-extension.jpg.b64" alt="" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
   <header class="pg-head">
     <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
@@ -2836,60 +2930,149 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
  </section>
 </main>
 
+
+<main class="page" id="page-privacy" data-page="privacy" hidden>
+ <div class="pg-hero">
+  <img class="pg-hero-bg" src="assets/about-period-homes.jpg.b64" alt="Photo of London period terraced homes" loading="lazy" decoding="async">
+  <div class="pg-hero-shade" aria-hidden="true"></div>
+  <header class="pg-head">
+    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+    <nav class="h-nav" aria-label="Main">
+      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+    </nav>
+    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button type="button" class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+  </header>
+  <div class="pg-hero-copy">
+    <p class="pg-eyebrow">AA Signature Homes</p>
+    <h1 class="pg-title" tabindex="-1">Privacy <span class="serif">policy</span></h1>
+    <p class="pg-lead">How we handle the details you share with us when you enquire about your home.</p>
+  </div>
+ </div>
+ <section class="pg-sec"><div class="pg-wrap legal">
+  <h2>What we collect</h2>
+  <p>When you send an enquiry or ask for transformation notes, we collect the details you choose to share &mdash; typically your name, email address, phone number and a description of your project. We only ask for what we need to reply and to talk through your plans.</p>
+  <h2>How we use it</h2>
+  <p>We use your details to respond to your enquiry, arrange an initial consultation, prepare design and proposal information, and &mdash; only if you subscribe &mdash; send occasional transformation notes. You can unsubscribe from those notes at any time.</p>
+  <h2>Sharing</h2>
+  <p>We do not sell your personal information. We share it only with the service providers who help us run this website and our email, and where we are required to by law.</p>
+  <h2>Cookies</h2>
+  <p>This website does not set advertising or tracking cookies. Our hosting and font providers may process basic technical information, such as your IP address, to deliver the site securely.</p>
+  <h2>Your rights</h2>
+  <p>You can ask us to see, correct or delete the personal information we hold about you at any time. Email <a href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a> and we will help.</p>
+  <h2>Contact</h2>
+  <p>AA Signature Homes, London, United Kingdom &mdash; <a href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a> &middot; <a href="tel:+442079460018">020 7946 0018</a>.</p>
+ </div></section>
+</main>
+
+<main class="page" id="page-terms" data-page="terms" hidden>
+ <div class="pg-hero">
+  <img class="pg-hero-bg" src="assets/inquiry-home.jpg.b64" alt="A transformed home exterior with garden and glass extension" loading="lazy" decoding="async">
+  <div class="pg-hero-shade" aria-hidden="true"></div>
+  <header class="pg-head">
+    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+    <nav class="h-nav" aria-label="Main">
+      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+    </nav>
+    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button type="button" class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+  </header>
+  <div class="pg-hero-copy">
+    <p class="pg-eyebrow">AA Signature Homes</p>
+    <h1 class="pg-title" tabindex="-1">Terms &amp; <span class="serif">conditions</span></h1>
+    <p class="pg-lead">The basis on which this website is provided, and how project work is agreed.</p>
+  </div>
+ </div>
+ <section class="pg-sec"><div class="pg-wrap legal">
+  <h2>About this website</h2>
+  <p>This website introduces AA Signature Homes, a UK home renovation and design-and-build company based in London. The content is provided for general information about our services &mdash; extensions, loft conversions, refurbishments, kitchens, bathrooms and bespoke joinery.</p>
+  <h2>Projects and proposals</h2>
+  <p>Every home is different, so pricing and timescales are confirmed in a written proposal after design, before any building begins. That written proposal and any signed agreement govern your project; nothing on this website is a fixed quote or a binding offer.</p>
+  <h2>Website content</h2>
+  <p>The text, images and branding on this website belong to AA Signature Homes or its licensors. Please do not reuse them without permission. Project descriptions illustrate the kind of work we design and build; the scope of your project will be agreed with you directly.</p>
+  <h2>Accuracy</h2>
+  <p>We take care to keep this website accurate and up to date, but details may change. If anything here differs from a written proposal we have given you, the proposal prevails.</p>
+  <h2>Liability</h2>
+  <p>Nothing in these terms limits liability that cannot be limited by law. Subject to that, we are not liable for loss arising from reliance on general information on this website rather than a written proposal for your home.</p>
+  <h2>Governing law</h2>
+  <p>These terms are governed by the law of England and Wales. Questions about them: <a href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a>.</p>
+ </div></section>
+</main>
+
 <!-- ================= FOOTER ================= -->
 <footer id="contact">
   <div class="foot-wm" aria-hidden="true">Signature</div>
   <div class="foot-inner">
-    <div class="foot-row">
-      <nav class="foot-nav" aria-label="Footer">
-        <a class="foot-link" href="#/" data-nav="home">Home</a>
-        <a class="foot-link" href="#/about" data-nav="about">About</a>
-        <a class="foot-link" href="#/services" data-nav="services">Services</a>
-        <a class="foot-link" href="#/projects" data-nav="projects">Projects</a>
-        <a class="foot-link" href="#/process" data-nav="process">Process</a>
-        <a class="foot-link" href="#testimonials">Testimonials</a>
-        <a class="foot-link" href="#/contact" data-nav="contact">Contact</a>
-        <a class="foot-link" href="#/contact">Discuss Your Project</a>
-      </nav>
-      <nav class="foot-nav" aria-label="Services">
-        <span class="foot-svc-head">Services</span>
-        <a class="foot-link" href="#/services/house-extensions">House Extensions</a>
-        <a class="foot-link" href="#/services/loft-conversions">Loft Conversions</a>
-        <a class="foot-link" href="#/services/full-house-refurbishments">Full House Refurbishments</a>
-        <a class="foot-link" href="#/services/kitchens">Kitchen Renovations</a>
-        <a class="foot-link" href="#/services/bathrooms">Bathroom Renovations</a>
-        <a class="foot-link" href="#/services/joinery">Bespoke Joinery &amp; Finishing</a>
-      </nav>
-      <div class="foot-social-col">
-        <div class="foot-addr">
-          <p class="a1">AA Signature Homes</p>
-          <p class="a2">London<br>United Kingdom</p>
-        </div>
+    <div class="foot-main">
+      <div class="foot-brand">
+        <a class="foot-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664" loading="lazy" decoding="async"></a>
+        <p class="foot-tagline">Your Home. Your Vision. Our Signature.</p>
+        <p class="foot-brand-desc">A London design-and-build team for extensions, lofts, refurbishments, kitchens, bathrooms and bespoke joinery &mdash; designed, built and finished under one roof.</p>
         <div class="foot-socials soc-row"><a class="soc-link" href="#" aria-label="AA Signature Homes on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a></div>
       </div>
-      <div class="foot-links-col">
-        <div class="foot-news">
-          <h2>Transformation notes</h2>
-          <form class="foot-news-form" id="newsForm">
-            <input type="email" name="Email" placeholder="Your email address" aria-label="Email for transformation notes" required>
-            <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 28.78 14.728" aria-hidden="true"><path d="M 1 6.364 C 0.448 6.364 0 6.812 0 7.364 C 0 7.916 0.448 8.364 1 8.364 L 1 7.364 Z M 28.487 8.071 C 28.878 7.681 28.878 7.047 28.487 6.657 L 22.123 0.293 C 21.733 -0.098 21.1 -0.098 20.709 0.293 C 20.319 0.683 20.319 1.317 20.709 1.707 L 26.366 7.364 L 20.709 13.021 C 20.319 13.411 20.319 14.044 20.709 14.435 C 21.1 14.826 21.733 14.826 22.123 14.435 Z M 1 7.364 L 1 8.364 L 28 8.364 L 28 7.364 L 28 6.364 L 1 6.364 Z" fill="#fff"/></svg></button>
-          </form>
-          <p class="news-done" id="newsDone">Thank you &mdash; you&rsquo;re on the list for transformation notes.</p>
+      <div class="foot-col">
+        <h2 class="foot-head">Explore</h2>
+        <nav aria-label="Footer">
+          <a class="foot-link" href="#/" data-nav="home">Home</a>
+          <a class="foot-link" href="#/about" data-nav="about">About</a>
+          <a class="foot-link" href="#/services" data-nav="services">Services</a>
+          <a class="foot-link" href="#/projects" data-nav="projects">Projects</a>
+          <a class="foot-link" href="#/process" data-nav="process">Process</a>
+          <a class="foot-link" href="#testimonials">Testimonials</a>
+          <a class="foot-link" href="#/contact" data-nav="contact">Contact</a>
+        </nav>
+      </div>
+      <div class="foot-col">
+        <h2 class="foot-head">Services</h2>
+        <nav aria-label="Services">
+          <a class="foot-link" href="#/services/house-extensions">House Extensions</a>
+          <a class="foot-link" href="#/services/loft-conversions">Loft Conversions</a>
+          <a class="foot-link" href="#/services/full-house-refurbishments">Full House Refurbishments</a>
+          <a class="foot-link" href="#/services/kitchens">Kitchen Renovations</a>
+          <a class="foot-link" href="#/services/bathrooms">Bathroom Renovations</a>
+          <a class="foot-link" href="#/services/joinery">Bespoke Joinery &amp; Finishing</a>
+        </nav>
+      </div>
+      <div class="foot-col foot-contact-col">
+        <h2 class="foot-head">Contact</h2>
+        <div class="foot-contact-list">
+          <p><span class="k">Email</span><a class="v" href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a></p>
+          <p><span class="k">Phone</span><a class="v" href="tel:+442079460018">020 7946 0018</a></p>
+          <p><span class="k">Based in</span><span class="v">London, United Kingdom</span></p>
         </div>
-        <div class="foot-contact">
-          <div class="blk"><span class="k">Phone</span><a class="foot-phone" href="tel:+442079460018">020 7946 0018</a></div>
-          <div class="blk"><span class="k w">Email</span><a class="foot-email" href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a></div>
-        </div>
+        <a class="foot-cta" href="#/contact">Discuss Your Project <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+    <div class="foot-news-band">
+      <div>
+        <h2>Transformation <span class="serif">notes</span></h2>
+        <p>Occasional ideas on extending, converting and refinishing London homes &mdash; no noise, just notes worth opening.</p>
+      </div>
+      <div class="foot-news-right">
+        <form class="foot-news-form" id="newsForm">
+          <input type="email" name="Email" placeholder="Your email address" aria-label="Email for transformation notes" autocomplete="email" required>
+          <button type="submit">Subscribe</button>
+        </form>
+        <p class="news-done" id="newsDone" role="status">Thank you &mdash; your email app should now open with your subscription ready to send. Just press send to join the list.</p>
       </div>
     </div>
     <div class="foot-bottom">
       <div class="foot-divider" aria-hidden="true"></div>
       <div class="foot-bar">
-        <div class="foot-copy-group">
-          <a class="foot-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664" loading="lazy"></a>
-          <span class="foot-copy">&copy; 2026 AA Signature Homes. All rights reserved.</span>
+        <span class="foot-copy">&copy; 2026 AA Signature Homes. All rights reserved.</span>
+        <div class="foot-legal">
+          <a href="#/privacy">Privacy Policy</a>
+          <a href="#/terms">Terms &amp; Conditions</a>
+          <button type="button" class="foot-top" id="footTop">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </div>
-        <span class="foot-link">Your Home. Your Vision. Our Signature.</span>
       </div>
     </div>
   </div>
@@ -3346,20 +3529,33 @@ FAQS.forEach(function(f){
  fl.appendChild(d);
 });
 
-/* enquiry + newsletter forms */
+/* enquiry + newsletter forms: compose a pre-filled email to the real
+   inbox (static site, no backend) instead of faking a submission */
+function aaComposeEmail(subject,lines){
+ var body=lines.filter(function(l){return l;}).join('\n');
+ window.location.href='mailto:support@aasignaturehomes.uk?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+window.__aaComposeEmail=aaComposeEmail;
 document.getElementById('inqForm').addEventListener('submit',function(e){
  e.preventDefault();
  var em=document.getElementById('fEmail');
  if(!em.value||em.value.indexOf('@')<0){em.focus();em.style.borderBottomColor='#c0392b';return;}
  em.style.borderBottomColor='';
  document.getElementById('formDone').style.display='block';
- this.reset();
+ aaComposeEmail('Project enquiry — AA Signature Homes',[
+  'Name: '+document.getElementById('fName').value,
+  'Email: '+em.value,
+  'Phone: '+document.getElementById('fPhone').value,
+  '',
+  document.getElementById('fMsg').value
+ ]);
 });
 document.getElementById('newsForm').addEventListener('submit',function(e){
  e.preventDefault();
  var inp=this.querySelector('input');
  if(!inp.value||inp.value.indexOf('@')<0){inp.focus();return;}
- inp.value='';document.getElementById('newsDone').style.display='block';
+ document.getElementById('newsDone').style.display='block';
+ aaComposeEmail('Subscribe — Transformation notes',['Please add '+inp.value+' to the transformation notes list.']);
 });
 
 /* main menu — Buildova-style top slide, original two-line icon at the
@@ -3612,6 +3808,8 @@ window.__aaRenderProject=function(slug){
     services:'Services | AA Signature Homes',
     process:'Process | AA Signature Homes',
     contact:'Contact | AA Signature Homes',
+    privacy:'Privacy Policy | AA Signature Homes',
+    terms:'Terms & Conditions | AA Signature Homes',
     projects:'Projects | AA Signature Homes',
     'services/house-extensions':'House Extensions | AA Signature Homes',
     'services/loft-conversions':'Loft Conversions | AA Signature Homes',
@@ -3624,14 +3822,14 @@ window.__aaRenderProject=function(slug){
   document.querySelectorAll('.page[data-page]').forEach(function(el){pages[el.getAttribute('data-page')]=el;});
   var current=null,first=true;
   function routeFromHash(){
-    var m=window.location.hash.match(/^#\/(about|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)?\/?$/);
+    var m=window.location.hash.match(/^#\/(about|privacy|terms|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)?\/?$/);
     if(m)return m[1]||'home';
     return null; /* legacy in-page anchor, e.g. #listings */
   }
   function show(route,focusHeading,skipTopScroll){
     var isProject=route.indexOf('projects/')===0;
     var pageKey=isProject?'project-detail':route;
-    if(isProject&&!(window.__aaRenderProject&&window.__aaRenderProject(route.slice(9)))){route='projects';pageKey='projects';isProject=false;}
+    if(isProject&&!(window.__aaRenderProject&&window.__aaRenderProject(route.slice(9)))){route='projects';pageKey='projects';isProject=false;try{history.replaceState(null,'','#/projects');}catch(e){}}
     if(!pages[pageKey]){route='home';pageKey='home';isProject=false;}
     Object.keys(pages).forEach(function(k){
       var on=k===pageKey;
@@ -3666,15 +3864,39 @@ window.__aaRenderProject=function(slug){
     var r=routeFromHash();
     if(r===null){
       /* legacy anchor: show home, then let the browser land on the section */
-      show('home',false,true); /* anchor landing wins over the route top-scroll */
       var id=window.location.hash.slice(1),el=id&&document.getElementById(id);
-      if(el)el.scrollIntoView();
+      if(id&&!el){ /* unknown hash: land on home instead of a blank/broken state */
+        try{history.replaceState(null,'','#/');}catch(e){}
+        show('home',!first);first=false;return;
+      }
+      show('home',false,true); /* anchor landing wins over the route top-scroll */
+      if(el){el.scrollIntoView();if(window.requestAnimationFrame)requestAnimationFrame(function(){if(window.location.hash==='#'+id)el.scrollIntoView();});}
+      first=false;
       return;
     }
     show(r,!first);
     first=false;
   }
   window.addEventListener('hashchange',onHash);
+  /* clicking the page you are already on (nav, logo, footer) returns to its top */
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a||a.classList.contains('soc-link'))return;
+    var href=a.getAttribute('href');
+    var cur=window.location.hash||'#/';
+    if(href===cur||(href==='#/'&&cur==='#')){
+      e.preventDefault();
+      if(window.__aaCloseMenu)window.__aaCloseMenu();
+      var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(href.indexOf('#/')===0)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+      else{var el=document.getElementById(href.slice(1));if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'});}
+    }
+  });
+  var footTop=document.getElementById('footTop');
+  if(footTop)footTop.addEventListener('click',function(){
+    var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
   onHash();
 })();
 
@@ -3694,7 +3916,14 @@ window.__aaRenderProject=function(slug){
     if(!em.value||em.value.indexOf('@')<0){em.focus();em.style.borderBottomColor='#c0392b';return;}
     em.style.borderBottomColor='';
     document.getElementById('contactDone').style.display='block';
-    this.reset();
+    if(window.__aaComposeEmail)window.__aaComposeEmail('Project enquiry — AA Signature Homes',[
+      'Name: '+document.getElementById('cName').value,
+      'Email: '+em.value,
+      'Phone: '+document.getElementById('cPhone').value,
+      'Interested in: '+document.getElementById('cService').value,
+      '',
+      document.getElementById('cMsg').value
+    ]);
   });
 })();
 
