@@ -12,7 +12,50 @@
 <meta name="theme-color" content="#090909">
 <link rel="canonical" href="https://waqar3oo.github.io/aasignaturehomes/">
 <title>AA Signature Homes — Your Home. Your Vision. Our Signature.</title>
-<script>(function(){var m=location.hash.match(/^#\/(about|privacy|terms|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)\/?$/);document.documentElement.setAttribute('data-route',m?m[1]:'home');})();</script>
+<script>
+/* ==========================================================================
+   AA Signature Homes — clean-URL routing bootstrap
+   Canonical routes (WordPress/Elementor page slugs match these 1:1):
+     /  /about/  /services/  /services/<service>/  /projects/
+     /projects/<project>/  /process/  /contact/  /privacy-policy/  /terms/
+   Base-aware: works at domain root, on the GitHub Pages subpath
+   (/aasignaturehomes/) and in the Muse preview. Legacy hash URLs
+   (#/about etc.) are redirected to the clean URL with replaceState.
+   ========================================================================== */
+(function(){
+  var ROUTES=['services/house-extensions','services/loft-conversions','services/full-house-refurbishments','services/kitchens','services/bathrooms','services/joinery','projects/rear-extension','projects/garden-room-extension','projects/loft-bedroom','projects/loft-suite','projects/period-home-refurbishment','projects/living-room-transformation','projects/open-plan-kitchen-diner','projects/timber-kitchen','projects/family-bathroom','projects/statement-bathroom','projects/fitted-wardrobe','projects/walk-in-dressing','about','services','projects','process','contact','privacy-policy','terms'];
+  var path=decodeURIComponent(window.location.pathname||'/');
+  var base='/',route='home',i,r;
+  if(/\/(?:index|404)\.html$/.test(path)){base=path.replace(/[^/]+$/,'');}
+  else{
+    for(i=0;i<ROUTES.length;i++){r=ROUTES[i];
+      if(path.slice(-(r.length+2))==='/'+r+'/'){base=path.slice(0,path.length-r.length-1);route=r;break;}
+      if(path.slice(-(r.length+1))==='/'+r){base=path.slice(0,path.length-r.length);route=r;break;}
+    }
+    if(route==='home'){
+      if(path.indexOf('/aasignaturehomes/')===0){base='/aasignaturehomes/';}
+      else if(path.indexOf('/aa-signature-homes-foreal-template/')>-1){base=path.slice(0,path.indexOf('/aa-signature-homes-foreal-template/')+36);}
+      else if(path.slice(-1)==='/'){base=path;}
+      else if(path.split('/').pop().indexOf('.')===-1){base=path+'/';}
+      else{base=path.replace(/[^/]+$/,'');}
+    }
+  }
+  window.__aaBase=base;
+  window.__aaRoutes=ROUTES;
+  /* clean URL for a route slug: aaUrl('about/') -> '<base>about/' */
+  window.__aaUrl=function(rel){return base+String(rel||'').replace(/^(?:\.\.\/)+/,'').replace(/^\.?\//,'');};
+  /* absolute-from-base asset path, safe at any route depth */
+  window.__aaAsset=function(rel){return base+String(rel||'').replace(/^(?:\.\.\/)+/,'').replace(/^\.?\//,'');};
+  /* legacy hash route -> clean URL (replaceState, no extra history entry) */
+  var m=window.location.hash.match(/^#\/(about|privacy|privacy-policy|terms|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)?\/?$/);
+  if(m){
+    route=m[1]?(m[1]==='privacy'?'privacy-policy':m[1]):'home';
+    try{history.replaceState({aaRoute:route},'',base+(route==='home'?'':route+'/'));}catch(e){}
+  }
+  window.__aaInitialRoute=route;
+  document.documentElement.setAttribute('data-route',route);
+})();
+</script>
 <meta name="description" content="AA Signature Homes — UK home renovation and design-and-build in London. House extensions, loft conversions, full house refurbishments, kitchens, bathrooms and bespoke joinery. Your Home. Your Vision. Our Signature.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AA Signature Homes">
@@ -28,6 +71,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+/* ==========================================================================
+   AA Signature Homes — stylesheet
+   Organised by page section (each block = one Elementor section later):
+   Base/tokens · Hero · Services listings · About · Stats/types · Showreel ·
+   Spaces · Process promise · Team · Testimonials · FAQ · Inquiry ·
+   Footer · Menu · Sub-pages · Service details · Projects · Legal
+   ========================================================================== */
 :root{
   --ink:#090909; --ink-soft:#6f675c; --bg:#f4efe6; --card:#ffffff;
   --sky:#e9e0cf; --sky2:#e9e0cf; --cream:#efe3cb; --line:#ddd3c0; --gold:#c9a46a; --charcoal:#34312d;
@@ -59,7 +109,7 @@ a:hover .roll span,.btn:hover .roll span{transform:translateY(-1.25em)}
 .btn.light:hover{background:#e9e9e9}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;color:#fff;overflow:hidden;background:#090909}
+.hero{position:relative;padding:0;min-height:100svh;display:flex;flex-direction:column;color:#fff;overflow:hidden;background:#090909}
 .hero-bgs{position:absolute;inset:0;z-index:0;--drift:1}
 .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;z-index:0;transform:scale(1.08);filter:saturate(.8) brightness(.88);transition:opacity 1.15s ease,transform 1.45s cubic-bezier(.22,1,.36,1),filter 1.2s ease;will-change:transform,opacity,filter}
 .hero-bg.enter-next{opacity:0;z-index:2;transform:translateX(36px) scale(1.08);transition:none}
@@ -790,7 +840,7 @@ footer{position:relative;overflow:hidden;background:#090909;padding:80px 30px ca
   .h-burger svg path,.mm-close svg{transition:none}
 }
 
-/* ---------- multi-page routing + sub-pages (Task 2) ---------- */
+/* ---------- clean-URL sub-pages (one WordPress Page per route) ---------- */
 .page[hidden]{display:none}
 html[data-route="about"] #page-home,html[data-route="services"] #page-home,
 html[data-route="process"] #page-home,html[data-route="contact"] #page-home,
@@ -799,6 +849,7 @@ html[data-route^="services/"] #page-home{display:none}
 html[data-route="about"] #page-about,html[data-route="services"] #page-services,
 html[data-route="process"] #page-process,html[data-route="contact"] #page-contact,
 html[data-route="projects"] #page-projects,html[data-route^="projects/"] #page-project-detail,
+html[data-route="privacy-policy"] #page-privacy-policy,html[data-route="terms"] #page-terms,
 html[data-route="services/house-extensions"] #page-service-house-extensions,
 html[data-route="services/loft-conversions"] #page-service-loft-conversions,
 html[data-route="services/full-house-refurbishments"] #page-service-full-house-refurbishments,
@@ -1159,6 +1210,106 @@ a.v:hover{color:var(--gold)}
   .foot-news-form button{width:100%}
   .foot-col .foot-link{font-size:15px}
 }
+
+/* ==========================================================================
+   Mobile responsive pass (<=810px; desktop unchanged)
+   Balanced hero, titles max ~3 lines, 16px inputs (no iOS zoom),
+   >=44px tap targets, no excess empty space.
+   ========================================================================== */
+@media(max-width:809.98px){
+  /* --- hero: headline + actions anchored low, full-width action row --- */
+  .hero-head{padding:14px 24px 0}
+  .h-logo .aa-logo{width:118px}
+  /* whole hero above the fold: 92svh, content evenly distributed so
+     there is no dead image space between headline and CTAs */
+  .hero{min-height:min(92svh,584px)}
+  .hero-col{justify-content:space-evenly;padding:92px 24px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .hero-mid{margin-top:0}
+  .hero-eyebrow{font-size:13px;gap:14px}
+  .hero-eyebrow .he-l{width:auto}
+  h1.hero-title{font-size:10.6cqw;line-height:1.12}
+  .hero-bottom{margin-top:0;height:auto;flex-direction:row;flex-wrap:wrap;align-items:stretch;gap:12px}
+  .h-cta{flex:1 1 150px;width:auto;height:58px;font-size:16px}
+  .featured-card{flex:0 0 152px;height:58px}
+  .fc-texts{top:10px}
+  .hero-navbox{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between;width:auto;padding:6px 2px 0}
+  .fc-label{display:block;font-size:13px}
+  .arrow-btn{height:44px}
+  /* --- section titles: balanced size, max ~3 lines --- */
+  .list-title,.x-title,.sr-title{font-size:40px;line-height:1.08}
+  .about-discover{font-size:44px}
+  .pg-title{font-size:40px;line-height:1.1;max-width:14ch}
+  .pg-lead{font-size:16.5px;margin-top:18px}
+  .pg-eyebrow{font-size:18px;margin-bottom:12px}
+  .pg-hero-copy{padding:56px 24px 52px}
+  .tst-quote{font-size:29px;line-height:1.3}
+  .inq-tagline .t1,.inq-tagline .t2,.inq-tagline .t3{font-size:38px}
+  h2.big{font-size:38px}
+  /* --- spacing rhythm: no cavernous section tops --- */
+  section{padding:64px 0}
+  #listings{padding:56px 24px}
+  .about-sec{padding:48px 24px 64px}
+  .stats-sec{padding:0 24px}
+  .faq-sec{padding:56px 24px}
+  .inq-sec{padding:56px 0 64px;gap:36px}
+  .rev-sec{padding:56px 24px 40px}
+  /* --- stats cards: readable text over photo, less tall --- */
+  .stat-card{height:240px}
+  .stat-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(250,247,240,.55),rgba(250,247,240,.12) 55%,rgba(250,247,240,.72));pointer-events:none}
+  .stat-card.light::after{background:linear-gradient(180deg,rgba(9,9,9,.45),rgba(9,9,9,.08) 55%,rgba(9,9,9,.55))}
+  .stat-content{position:relative;z-index:1}
+  /* --- inputs: full width, 16px (no iOS focus zoom), comfortable height --- */
+  form.inq input,form.inq textarea,.pg-form-card form.inq select{font-size:16px;height:54px;width:100%}
+  form.inq textarea{height:auto;min-height:110px}
+  .inq-fields{padding:0 22px}
+  .inq-layout{padding:26px 4px}
+  .foot-news-form input{font-size:16px;height:54px;min-height:54px;width:100%}
+  .foot-news-form button{min-height:54px}
+  /* --- tap targets >=44px --- */
+  .filters button{min-height:44px;padding:10px 16px}
+  .prj-filters button{min-height:44px;padding:10px 16px;font-size:14px}
+  .type-item{min-height:44px;padding:8px 0}
+  .foot-col .foot-link{display:flex;align-items:center;min-height:44px;padding:6px 0}
+  .foot-legal a{display:inline-flex;align-items:center;min-height:44px}
+  .foot-top{min-height:44px}
+  .soc-link{width:44px;height:44px}
+  .pg-link{min-height:44px;padding:8px 0}
+  .svc-crumb a{display:inline-flex;align-items:center;min-height:44px}
+  .tst-progress button{width:40px;height:44px;min-height:44px}
+  .about-cta-label{display:inline-flex;align-items:center;min-height:44px}
+  .faq-item{padding:22px 20px}
+  .faq-q{font-size:18px;line-height:1.35}
+  /* --- menu: everything fits without clipping --- */
+  .mm-media{height:132px}
+  .mm-inner{gap:18px;padding:16px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-menu nav a{font-size:clamp(28px,8.6vw,36px);line-height:1.22;padding:4px 0}
+  .mobile-menu .mm-contact{margin-top:18px;gap:10px}
+  .mm-contact a{display:inline-flex;align-items:center;min-height:32px}
+  /* --- footer / misc --- */
+  footer{padding:52px 24px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-contact-list a{display:inline-flex;align-items:center;min-height:36px}
+  img,video{max-width:100%}
+  .featured-card{height:64px}
+  .h-cta{height:64px}
+  .fc-texts{left:14px;transform:none;width:calc(100% - 28px);top:12px}
+  .fc-type{font-size:16px}
+  .fc-area{font-size:13px;white-space:nowrap}
+  .tst-arrow{width:48px;height:48px;min-height:48px}
+  .pg-sec a[href^="mailto:"],.pg-sec a[href^="tel:"]{display:inline-flex;align-items:center;min-height:44px}
+  .foot-contact-list a{min-height:44px}
+  .mm-media{height:110px}
+  .mobile-menu nav a{font-size:clamp(26px,8vw,34px)}
+}
+@media(max-width:430px){
+  .list-title,.x-title,.sr-title{font-size:36px}
+  .pg-title{font-size:36px}
+  .about-discover{font-size:40px}
+  .tst-quote{font-size:27px}
+  .featured-card{flex-basis:140px}
+  .fc-texts{width:112px;gap:12px}
+  .foot-main{gap:36px 20px}
+  .foot-col .foot-link{white-space:normal}
+}
 /* legal pages */
 .legal{max-width:860px}
 .legal h2{font-family:var(--sans);font-size:26px;font-weight:500;letter-spacing:-.02em;margin:40px 0 12px}
@@ -1198,9 +1349,10 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 </script></head>
 <body>
 
-<main class="page" id="page-home" data-page="home">
-<!-- ================= HERO ================= -->
-<div class="hero" id="top">
+<!-- Template: Front Page (front-page.php) -->
+<main class="page" id="page-home" data-page="home" data-template="home">
+<!-- Section: Hero -->
+<section class="hero" id="top" data-section="hero">
   <div class="hero-bgs" aria-hidden="true">
     <img class="hero-bg is-active" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" fetchpriority="high" decoding="async">
     <img class="hero-bg" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="eager" decoding="async">
@@ -1208,18 +1360,19 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   </div>
   <div class="hero-vignette" aria-hidden="true"></div>
   <div class="hero-scroll-shade" aria-hidden="true"></div>
-  <header class="hero-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664" fetchpriority="high"></a>
+  <!-- Template Part: Header -->
+  <header class="hero-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664" fetchpriority="high"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
     <div class="h-cta-group">
-      <a class="h-pill" href="#/contact">Discuss Your Project</a>
+      <a class="h-pill" href="contact/">Discuss Your Project</a>
       <button class="h-burger js-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button>
     </div>
   </header>
@@ -1233,8 +1386,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h1 class="hero-title" id="heroTitle" tabindex="-1"><span class="ht-line">More Space.</span><span class="ht-line serif">Beautifully Built.</span></h1>
     </div>
     <div class="hero-bottom">
-      <a class="h-cta" href="#/projects">Explore Our Work</a>
-      <a class="featured-card" id="fcCard" href="#/services/house-extensions" aria-label="View House Extensions service">
+      <a class="h-cta" href="projects/">Explore Our Work</a>
+      <a class="featured-card" id="fcCard" href="services/house-extensions/" aria-label="View House Extensions service">
         <svg class="fc-frame" viewBox="0 0 152 217" aria-hidden="true"><path d="M 24.137 217 C 10.813 217 0 206.286 0 193.083 L 0 23.917 C 0 10.714 10.813 0 24.137 0 L 127.863 0 C 141.187 0 152 10.714 152 23.917 L 152 193.083 C 152 206.286 141.187 217 127.863 217 Z M 126.371 114.063 C 136.977 114.063 145.587 105.591 145.587 95.154 L 145.587 24.771 C 145.587 14.334 136.977 5.862 126.371 5.862 L 25.557 5.862 C 14.951 5.862 6.341 14.334 6.341 24.771 L 6.341 95.154 C 6.341 105.591 14.951 114.063 25.557 114.063 Z" fill="#fff"/></svg>
         <div class="fc-texts">
           <div class="fc-main">
@@ -1255,10 +1408,11 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       </div>
     </div>
   </div>
-</div>
+</section>
+<!-- /Section: Hero -->
 
-<!-- ================= SERVICES (Foreal listings layout) ================= -->
-<section id="listings">
+<!-- Section: Services -->
+<section id="listings" data-section="services">
   <div class="listings-inner">
     <div class="list-content">
       <div class="list-header">
@@ -1274,12 +1428,14 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       </div>
       <div class="prop-grid" id="propGrid"></div>
     </div>
-    <a class="list-btn" href="#/contact">Discuss Your Project</a>
+    <a class="list-btn" href="contact/">Discuss Your Project</a>
   </div>
 </section>
 
-<!-- ================= ABOUT / DISCOVER ================= -->
-<div class="about-sec" id="about">
+<!-- /Section: Services -->
+
+<!-- Section: About -->
+<section class="about-sec" id="about" data-section="about">
   <div class="about-col">
     <div class="about-head">
       <div class="about-wm" data-abv="wm" aria-hidden="true"><span>Signature</span></div>
@@ -1329,14 +1485,15 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
               <span class="ava-slot"><img src="assets/about-build.jpg.b64" alt="" loading="lazy"></span>
               <span class="ava-slot"><img src="assets/about-finish.jpg.b64" alt="" loading="lazy"></span>
             </div>
-            <a class="about-arrow" href="#/process" aria-label="See how we work"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="#090909"/><path d="M23 29C22.4477 29 22 29.4477 22 30C22 30.5523 22.4477 31 23 31L23 30L23 29ZM37.7071 30.7071C38.0976 30.3166 38.0976 29.6834 37.7071 29.2929L31.3431 22.9289C30.9526 22.5384 30.3195 22.5384 29.9289 22.9289C29.5384 23.3195 29.5384 23.9526 29.9289 24.3431L35.5858 30L29.9289 35.6569C29.5384 36.0474 29.5384 36.6805 29.9289 37.0711C30.3195 37.4616 30.9526 37.4616 31.3431 37.0711L37.7071 30.7071ZM23 30L23 31L37 31L37 30L37 29L23 29L23 30Z" fill="white"/></svg></a>
+            <a class="about-arrow" href="process/" aria-label="See how we work"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="#090909"/><path d="M23 29C22.4477 29 22 29.4477 22 30C22 30.5523 22.4477 31 23 31L23 30L23 29ZM37.7071 30.7071C38.0976 30.3166 38.0976 29.6834 37.7071 29.2929L31.3431 22.9289C30.9526 22.5384 30.3195 22.5384 29.9289 22.9289C29.5384 23.3195 29.5384 23.9526 29.9289 24.3431L35.5858 30L29.9289 35.6569C29.5384 36.0474 29.5384 36.6805 29.9289 37.0711C30.3195 37.4616 30.9526 37.4616 31.3431 37.0711L37.7071 30.7071ZM23 30L23 31L37 31L37 30L37 29L23 29L23 30Z" fill="white"/></svg></a>
           </div>
-          <a class="about-cta-label" href="#/process">See How We Work</a>
+          <a class="about-cta-label" href="process/">See How We Work</a>
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>
+<!-- /Section: About -->
 <script>
 (function(){
   var sec=document.getElementById('about');
@@ -1351,8 +1508,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 })();
 </script>
 
-<!-- ================= PHILOSOPHY + TYPES ================= -->
-<div class="stats-sec" id="stats">
+<!-- Section: Stats & Service Types -->
+<section class="stats-sec" id="stats" data-section="stats-types">
   <div class="stats-col">
     <div class="stats-row">
       <div class="stat-card">
@@ -1388,16 +1545,17 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
     </div>
     <div class="types-bar">
       <div class="types-row">
-        <a class="type-item" href="#/services/house-extensions"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Extensions</a>
-        <a class="type-item" href="#/services/loft-conversions"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Loft Conversions</a>
-        <a class="type-item" href="#/services/kitchens"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Kitchens</a>
-        <a class="type-item" href="#/services/bathrooms"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Bathrooms</a>
-        <a class="type-item all" href="#/services"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#090909"/></svg>All services</a>
+        <a class="type-item" href="services/house-extensions/"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Extensions</a>
+        <a class="type-item" href="services/loft-conversions/"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Loft Conversions</a>
+        <a class="type-item" href="services/kitchens/"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Kitchens</a>
+        <a class="type-item" href="services/bathrooms/"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#c7c7c7"/></svg>Bathrooms</a>
+        <a class="type-item all" href="services/"><svg viewBox="0 0 15 15" aria-hidden="true"><path d="M 1.707 0.293 C 1.317 -0.098 0.683 -0.098 0.293 0.293 C -0.098 0.683 -0.098 1.317 0.293 1.707 L 1 1 Z M 11 12 C 11.552 12 12 11.552 12 11 L 12 2 C 12 1.448 11.552 1 11 1 C 10.448 1 10 1.448 10 2 L 10 10 L 2 10 C 1.448 10 1 10.448 1 11 C 1 11.552 1.448 12 2 12 Z M 1 1 L 0.293 1.707 L 10.293 11.707 L 11 11 L 11.707 10.293 L 1.707 0.293 Z" fill="#090909"/></svg>All services</a>
       </div>
       <div class="types-divider" aria-hidden="true"></div>
     </div>
   </div>
-</div>
+</section>
+<!-- /Section: Stats & Service Types -->
 <script>
 (function(){
   var sec=document.getElementById('stats');
@@ -1439,8 +1597,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 })();
 </script>
 
-<!-- ================= SHOWREEL ================= -->
-<section class="showreel-sec" id="showreel">
+<!-- Section: Showreel -->
+<section class="showreel-sec" id="showreel" data-section="showreel">
   <div class="sr-col">
     <div class="sr-head">
       <p class="sr-eyebrow">The Transformation</p>
@@ -1476,8 +1634,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 })();
 </script>
 
-<!-- ================= SPACES / AREAS (Foreal location layout) ================= -->
-<section class="loc-sec" id="location">
+<!-- Section: Spaces -->
+<section class="loc-sec" id="location" data-section="spaces">
   <div class="loc-col">
     <div class="loc-head">
       <div class="loc-head-left">
@@ -1490,8 +1648,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   </div>
 </section>
 
-<!-- ================= PROMISE / PROCESS (Foreal reviews layout) ================= -->
-<section class="rev-sec" id="reviews">
+<!-- Section: Process Promise -->
+<section class="rev-sec" id="reviews" data-section="process-promise">
   <div class="rev-col">
     <div class="rev-head" data-xv="fade">
       <p class="x-eyebrow">Our Promise &amp; Process</p>
@@ -1510,8 +1668,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   </div>
 </section>
 
-<!-- ================= TEAM ================= -->
-<section class="team-sec" id="team">
+<!-- Section: Team -->
+<section class="team-sec" id="team" data-section="team">
   <img class="team-bg" src="assets/team-interior-bg.jpg.b64" alt="" loading="lazy">
   <div class="team-col">
     <div class="team-head" data-xv="fade">
@@ -1543,7 +1701,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 </section>
 
 <!-- ================= CLIENT TESTIMONIALS — Cinematic Split slider ================= -->
-<section class="tst-sec" id="testimonials" aria-labelledby="tstTitle" aria-roledescription="carousel">
+<!-- Section: Testimonials -->
+<section class="tst-sec" id="testimonials" data-section="testimonials" aria-labelledby="tstTitle" aria-roledescription="carousel">
   <div class="tst-split">
     <div class="tst-copy">
       <p class="tst-eyebrow" id="tstTitle">What our clients say</p>
@@ -1586,7 +1745,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="faq-sec" id="faq">
+<!-- Section: FAQ -->
+<section class="faq-sec" id="faq" data-section="faq">
   <div class="faq-layout">
     <div class="faq-side">
       <div class="faq-head">
@@ -1603,7 +1763,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
             <span class="ava-slot"><img src="assets/about-build.jpg.b64" alt="" loading="lazy"></span>
             <span class="ava-slot"><img src="assets/about-finish.jpg.b64" alt="" loading="lazy"></span>
           </div>
-          <a class="faq-arrow" href="#/about" aria-label="Meet the team roles"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="#090909"/><path d="M23 29C22.4477 29 22 29.4477 22 30C22 30.5523 22.4477 31 23 31L23 30L23 29ZM37.7071 30.7071C38.0976 30.3166 38.0976 29.6834 37.7071 29.2929L31.3431 22.9289C30.9526 22.5384 30.3195 22.5384 29.9289 22.9289C29.5384 23.3195 29.5384 23.9526 29.9289 24.3431L35.5858 30L29.9289 35.6569C29.5384 36.0474 29.5384 36.6805 29.9289 37.0711C30.3195 37.4616 30.9526 37.4616 31.3431 37.0711L37.7071 30.7071ZM23 30L23 31L37 31L37 30L37 29L23 29L23 30Z" fill="white"/></svg></a>
+          <a class="faq-arrow" href="about/" aria-label="Meet the team roles"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="30" fill="#090909"/><path d="M23 29C22.4477 29 22 29.4477 22 30C22 30.5523 22.4477 31 23 31L23 30L23 29ZM37.7071 30.7071C38.0976 30.3166 38.0976 29.6834 37.7071 29.2929L31.3431 22.9289C30.9526 22.5384 30.3195 22.5384 29.9289 22.9289C29.5384 23.3195 29.5384 23.9526 29.9289 24.3431L35.5858 30L29.9289 35.6569C29.5384 36.0474 29.5384 36.6805 29.9289 37.0711C30.3195 37.4616 30.9526 37.4616 31.3431 37.0711L37.7071 30.7071ZM23 30L23 31L37 31L37 30L37 29L23 29L23 30Z" fill="white"/></svg></a>
         </div>
         <p class="faq-cta-label">One team,<br>helping you</p>
       </div>
@@ -1613,7 +1773,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 </section>
 
 <!-- ================= PROJECT ENQUIRY ================= -->
-<section class="inq-sec" id="inquiry">
+<!-- Section: Inquiry -->
+<section class="inq-sec" id="inquiry" data-section="inquiry">
   <img class="inq-bg" src="assets/inquiry-home.jpg.b64" alt="Transformed home exterior with garden and glass extension" loading="lazy">
   <div class="inq-container">
     <div class="inq-head">
@@ -1647,21 +1808,23 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
 
 </main>
 
-<main class="page" id="page-about" data-page="about" hidden>
+<!-- Template: Page: About (/about/) -->
+<main class="page" id="page-about" data-page="about" data-template="about" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/about-period-homes.jpg.b64" alt="Photo of London period terraced homes" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
     <p class="pg-eyebrow">About AA Signature Homes</p>
@@ -1681,7 +1844,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <p class="pg-body">Built on hands-on UK renovation experience, the company works to one simple promise:
       thoughtful design, careful building and finishing treated as part of the craft &mdash; never an afterthought.
       Based in London, we design and build across the capital and surrounding areas.</p>
-      <p style="margin-top:30px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn" href="#/process">See How We Work</a><a class="pg-btn gold" href="#/projects">Explore Our Work</a></p>
+      <p style="margin-top:30px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn" href="process/">See How We Work</a><a class="pg-btn gold" href="projects/">Explore Our Work</a></p>
     </div>
     <img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy">
   </div>
@@ -1736,26 +1899,28 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Tell us about <span class="serif">your home</span></h2>
     <p>Whether it is an extension, a loft, a kitchen or a whole-home refurbishment, the first step is a conversation about how you live and what you are dreaming of.</p>
-    <a class="pg-btn gold" href="#/contact">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-services" data-page="services" hidden>
+<!-- Template: Page: Services (/services/) -->
+<main class="page" id="page-services" data-page="services" data-template="services" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
     <p class="pg-eyebrow">Services &mdash; Design &amp; Build</p>
@@ -1772,9 +1937,9 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       coordinated team &mdash; so the space you imagine is the space you get.</p>
     </div>
     <div class="pg-grid3">
-      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-extension.jpg.b64" alt="A brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><p>More space, designed around how you live. A rear or side extension that brings light, flow and room to gather &mdash; planned with the rest of your home, not bolted onto it.</p><ul class="pg-list"><li>Space planning and design direction</li><li>Coordinated construction under one team</li><li>Finishing that matches the existing home</li></ul><a class="pg-link" href="#/services/house-extensions">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
-      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><p>Turn unused roof space into real rooms. A loft conversion designed for headroom, daylight and storage, so the top of the house earns its place.</p><ul class="pg-list"><li>Layout planned around the roof structure</li><li>Skylights and storage designed in</li><li>Stairs and finishes integrated with the home</li></ul><a class="pg-link" href="#/services/loft-conversions">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
-      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-refurbishment.jpg.b64" alt="A renovated period-home interior with bay window and fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><p>One coordinated team, start to handover. A whole-home refurbishment that respects the character of a period property while making it work for modern life.</p><ul class="pg-list"><li>Whole-home design before work begins</li><li>Sequenced build, room by room</li><li>Snagging and careful handover</li></ul><a class="pg-link" href="#/services/full-house-refurbishments">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
+      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-extension.jpg.b64" alt="A brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><p>More space, designed around how you live. A rear or side extension that brings light, flow and room to gather &mdash; planned with the rest of your home, not bolted onto it.</p><ul class="pg-list"><li>Space planning and design direction</li><li>Coordinated construction under one team</li><li>Finishing that matches the existing home</li></ul><a class="pg-link" href="services/house-extensions/">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
+      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><p>Turn unused roof space into real rooms. A loft conversion designed for headroom, daylight and storage, so the top of the house earns its place.</p><ul class="pg-list"><li>Layout planned around the roof structure</li><li>Skylights and storage designed in</li><li>Stairs and finishes integrated with the home</li></ul><a class="pg-link" href="services/loft-conversions/">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
+      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-refurbishment.jpg.b64" alt="A renovated period-home interior with bay window and fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><p>One coordinated team, start to handover. A whole-home refurbishment that respects the character of a period property while making it work for modern life.</p><ul class="pg-list"><li>Whole-home design before work begins</li><li>Sequenced build, room by room</li><li>Snagging and careful handover</li></ul><a class="pg-link" href="services/full-house-refurbishments/">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
     </div>
   </div>
  </section>
@@ -1787,9 +1952,9 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       with the same one-team care as our structural work.</p>
     </div>
     <div class="pg-grid3">
-      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-kitchen.jpg.b64" alt="A fitted kitchen with island seating and built-in ovens" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><p>The room everything else revolves around. A kitchen planned around cooking, gathering and everyday life &mdash; layout, joinery and finishes decided together.</p><ul class="pg-list"><li>Layout and storage planned first</li><li>Joinery and appliances coordinated</li><li>Finishing to the last handle</li></ul><a class="pg-link" href="#/services/kitchens">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
-      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><p>Calm, considered, finished to the detail. A bathroom where layout, waterproofing, tiling and fittings are treated as one design, not separate trades.</p><ul class="pg-list"><li>Layout for bath, shower and vanity</li><li>Tiling and fittings coordinated</li><li>A calm finish, properly sealed</li></ul><a class="pg-link" href="#/services/bathrooms">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
-      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><p>Storage and detail made for your home. Fitted wardrobes, shelving and finishing joinery measured, made and fitted to the millimetre your rooms allow.</p><ul class="pg-list"><li>Designed for your exact space</li><li>Made and fitted by one team</li><li>Painted and finished in place</li></ul><a class="pg-link" href="#/services/joinery">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
+      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-kitchen.jpg.b64" alt="A fitted kitchen with island seating and built-in ovens" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><p>The room everything else revolves around. A kitchen planned around cooking, gathering and everyday life &mdash; layout, joinery and finishes decided together.</p><ul class="pg-list"><li>Layout and storage planned first</li><li>Joinery and appliances coordinated</li><li>Finishing to the last handle</li></ul><a class="pg-link" href="services/kitchens/">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
+      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><p>Calm, considered, finished to the detail. A bathroom where layout, waterproofing, tiling and fittings are treated as one design, not separate trades.</p><ul class="pg-list"><li>Layout for bath, shower and vanity</li><li>Tiling and fittings coordinated</li><li>A calm finish, properly sealed</li></ul><a class="pg-link" href="services/bathrooms/">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
+      <article class="pg-card"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><p>Storage and detail made for your home. Fitted wardrobes, shelving and finishing joinery measured, made and fitted to the millimetre your rooms allow.</p><ul class="pg-list"><li>Designed for your exact space</li><li>Made and fitted by one team</li><li>Painted and finished in place</li></ul><a class="pg-link" href="services/joinery/">Explore this service <span aria-hidden="true">&rarr;</span></a></div></article>
     </div>
     <div class="pg-note" style="margin-top:44px"><strong>One team, every service:</strong> pricing is always confirmed in a written proposal after design &mdash; we do not publish guide prices we cannot stand behind, because every home and specification is different.</div>
   </div>
@@ -1810,7 +1975,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
         <li><strong>Finishing &amp; handover</strong> &mdash; snagging, finishing touches and a careful handover.</li>
       </ul>
     </div>
-    <p style="margin-top:36px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn gold" href="#/process">See the Full Process</a><a class="pg-btn svc-ghost" href="#/projects">Explore Our Work</a></p>
+    <p style="margin-top:36px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn gold" href="process/">See the Full Process</a><a class="pg-btn svc-ghost" href="projects/">Explore Our Work</a></p>
   </div>
  </section>
  <section class="pg-cta">
@@ -1819,26 +1984,28 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Which transformation is <span class="serif">yours?</span></h2>
     <p>Tell us about your home and the space you are dreaming of. We will talk it through honestly.</p>
-    <a class="pg-btn gold" href="#/contact">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-process" data-page="process" hidden>
+<!-- Template: Page: Process (/process/) -->
+<main class="page" id="page-process" data-page="process" data-template="process" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/process-poster.jpg.b64" alt="A kitchen extension transformation in progress" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
     <p class="pg-eyebrow">Our process</p>
@@ -1897,26 +2064,28 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Start with <span class="serif">step one</span></h2>
     <p>An initial consultation is a conversation, not a commitment. Tell us about your home and what you are dreaming of.</p>
-    <a class="pg-btn gold" href="#/contact">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-contact" data-page="contact" hidden>
+<!-- Template: Page: Contact (/contact/) -->
+<main class="page" id="page-contact" data-page="contact" data-template="contact" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/inquiry-home.jpg.b64" alt="A transformed home exterior with garden and glass extension" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
     <p class="pg-eyebrow">Contact AA Signature Homes</p>
@@ -1990,34 +2159,36 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="item"><span class="pg-num">03</span><h3>Design begins</h3>
       <p>Planning and design developed around your lifestyle and budget, then a written proposal before any building.</p></div>
     </div>
-    <p style="margin-top:36px"><a class="pg-btn" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:36px"><a class="pg-btn" href="process/">See the Full Process</a></p>
   </div>
  </section>
 </main>
 
 
-<main class="page" id="page-service-house-extensions" data-page="services/house-extensions" hidden>
+<!-- Template: Service: House Extensions (/services/house-extensions/) -->
+<main class="page" id="page-service-house-extensions" data-page="services/house-extensions" data-template="services/house-extensions" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
-    <p class="svc-crumb"><a href="#/services">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">House Extensions</span></p>
+    <p class="svc-crumb"><a href="services/">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">House Extensions</span></p>
     <p class="pg-eyebrow">House Extensions &mdash; Design &amp; Build</p>
     <h1 class="pg-title" tabindex="-1">More space, <span class="serif">designed around you</span></h1>
     <p class="pg-lead">A rear, side or wraparound extension that brings light, flow and room to gather — planned with the rest of your home, not bolted onto it. Design, build and finishing under one coordinated team.</p>
-    <p class="svc-hero-cta"><a class="pg-btn gold" href="#/contact" data-contact-service="House extension">Discuss Your Project</a><a class="pg-btn svc-ghost" href="#/services">All Services</a></p>
+    <p class="svc-hero-cta"><a class="pg-btn gold" href="contact/" data-contact-service="House extension">Discuss Your Project</a><a class="pg-btn svc-ghost" href="services/">All Services</a></p>
   </div>
  </div>
  <section class="pg-sec">
@@ -2086,7 +2257,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="svc-step"><span class="pg-num">Step 03</span><h3>Written proposal</h3><p class="pg-body">Scope and pricing are confirmed in writing after design. We do not publish guide prices we cannot stand behind, because every house, ground condition and specification is different.</p></div>
       <div class="svc-step"><span class="pg-num">Step 04</span><h3>Build &amp; handover</h3><p class="pg-body">Construction is coordinated by the team that shaped the design, through to snagging, finishing and a careful handover.</p></div>
     </div>
-    <p style="margin-top:40px"><a class="pg-btn gold" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:40px"><a class="pg-btn gold" href="process/">See the Full Process</a></p>
   </div>
  </section>
  <section class="pg-sec">
@@ -2110,11 +2281,11 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h2 class="pg-h2">Other <span class="serif">services</span></h2>
     </div>
     <div class="pg-grid3 svc-others">
-      <a class="pg-card svc-other" href="#/services/loft-conversions"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/full-house-refurbishments"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/kitchens"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/bathrooms"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/joinery"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/loft-conversions/"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/full-house-refurbishments/"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/kitchens/"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/bathrooms/"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/joinery/"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
     </div>
   </div>
  </section>
@@ -2124,33 +2295,35 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Dreaming of <span class="serif">more space?</span></h2>
     <p>Tell us about your home and the room you wish you had. The first step is a conversation about what is possible.</p>
-    <a class="pg-btn gold" href="#/contact" data-contact-service="House extension">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/" data-contact-service="House extension">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-service-loft-conversions" data-page="services/loft-conversions" hidden>
+<!-- Template: Service: Loft Conversions (/services/loft-conversions/) -->
+<main class="page" id="page-service-loft-conversions" data-page="services/loft-conversions" data-template="services/loft-conversions" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
-    <p class="svc-crumb"><a href="#/services">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Loft Conversions</span></p>
+    <p class="svc-crumb"><a href="services/">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Loft Conversions</span></p>
     <p class="pg-eyebrow">Loft Conversions &mdash; Design &amp; Build</p>
     <h1 class="pg-title" tabindex="-1">Unused roof space, <span class="serif">real rooms</span></h1>
     <p class="pg-lead">A loft conversion designed for headroom, daylight and storage, so the top of the house earns its place — an extra bedroom, a calm home office, or a principal suite under the eaves.</p>
-    <p class="svc-hero-cta"><a class="pg-btn gold" href="#/contact" data-contact-service="Loft conversion">Discuss Your Project</a><a class="pg-btn svc-ghost" href="#/services">All Services</a></p>
+    <p class="svc-hero-cta"><a class="pg-btn gold" href="contact/" data-contact-service="Loft conversion">Discuss Your Project</a><a class="pg-btn svc-ghost" href="services/">All Services</a></p>
   </div>
  </div>
  <section class="pg-sec">
@@ -2219,7 +2392,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="svc-step"><span class="pg-num">Step 03</span><h3>Written proposal</h3><p class="pg-body">Scope and pricing confirmed in writing after design — no guide prices we cannot stand behind.</p></div>
       <div class="svc-step"><span class="pg-num">Step 04</span><h3>Build &amp; handover</h3><p class="pg-body">One coordinated team from structure to finishing, snagging and handover.</p></div>
     </div>
-    <p style="margin-top:40px"><a class="pg-btn gold" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:40px"><a class="pg-btn gold" href="process/">See the Full Process</a></p>
   </div>
  </section>
  <section class="pg-sec">
@@ -2243,11 +2416,11 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h2 class="pg-h2">Other <span class="serif">services</span></h2>
     </div>
     <div class="pg-grid3 svc-others">
-      <a class="pg-card svc-other" href="#/services/house-extensions"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/full-house-refurbishments"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/kitchens"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/bathrooms"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/joinery"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/house-extensions/"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/full-house-refurbishments/"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/kitchens/"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/bathrooms/"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/joinery/"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
     </div>
   </div>
  </section>
@@ -2257,33 +2430,35 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>What could your loft <span class="serif">become?</span></h2>
     <p>Tell us about your home and the room you are missing. We will talk through what your roof space could realistically give you.</p>
-    <a class="pg-btn gold" href="#/contact" data-contact-service="Loft conversion">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/" data-contact-service="Loft conversion">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-service-full-house-refurbishments" data-page="services/full-house-refurbishments" hidden>
+<!-- Template: Service: Full House Refurbishments (/services/full-house-refurbishments/) -->
+<main class="page" id="page-service-full-house-refurbishments" data-page="services/full-house-refurbishments" data-template="services/full-house-refurbishments" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
-    <p class="svc-crumb"><a href="#/services">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Full House Refurbishments</span></p>
+    <p class="svc-crumb"><a href="services/">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Full House Refurbishments</span></p>
     <p class="pg-eyebrow">Full House Refurbishments &mdash; Design &amp; Build</p>
     <h1 class="pg-title" tabindex="-1">The whole home, <span class="serif">one coordinated team</span></h1>
     <p class="pg-lead">A whole-home refurbishment that respects the character of a period property while making it work for modern life — design, build and finishing sequenced under one team, start to handover.</p>
-    <p class="svc-hero-cta"><a class="pg-btn gold" href="#/contact" data-contact-service="Full house refurbishment">Discuss Your Project</a><a class="pg-btn svc-ghost" href="#/services">All Services</a></p>
+    <p class="svc-hero-cta"><a class="pg-btn gold" href="contact/" data-contact-service="Full house refurbishment">Discuss Your Project</a><a class="pg-btn svc-ghost" href="services/">All Services</a></p>
   </div>
  </div>
  <section class="pg-sec">
@@ -2352,7 +2527,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="svc-step"><span class="pg-num">Step 03</span><h3>Written proposal</h3><p class="pg-body">Scope and pricing confirmed in writing after design. Whole-home work varies too much for honest guide prices, so we do not publish them.</p></div>
       <div class="svc-step"><span class="pg-num">Step 04</span><h3>Build &amp; handover</h3><p class="pg-body">A sequenced build under one team, finishing with snagging and a careful handover of the whole home.</p></div>
     </div>
-    <p style="margin-top:40px"><a class="pg-btn gold" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:40px"><a class="pg-btn gold" href="process/">See the Full Process</a></p>
   </div>
  </section>
  <section class="pg-sec">
@@ -2376,11 +2551,11 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h2 class="pg-h2">Other <span class="serif">services</span></h2>
     </div>
     <div class="pg-grid3 svc-others">
-      <a class="pg-card svc-other" href="#/services/house-extensions"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/loft-conversions"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/kitchens"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/bathrooms"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/joinery"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/house-extensions/"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/loft-conversions/"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/kitchens/"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/bathrooms/"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/joinery/"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
     </div>
   </div>
  </section>
@@ -2390,33 +2565,35 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Ready to reimagine <span class="serif">the whole home?</span></h2>
     <p>Tell us about your property and how you want to live in it. The first step is a conversation, not a commitment.</p>
-    <a class="pg-btn gold" href="#/contact" data-contact-service="Full house refurbishment">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/" data-contact-service="Full house refurbishment">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-service-kitchens" data-page="services/kitchens" hidden>
+<!-- Template: Service: Kitchens (/services/kitchens/) -->
+<main class="page" id="page-service-kitchens" data-page="services/kitchens" data-template="services/kitchens" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
-    <p class="svc-crumb"><a href="#/services">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Kitchen Renovations</span></p>
+    <p class="svc-crumb"><a href="services/">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Kitchen Renovations</span></p>
     <p class="pg-eyebrow">Kitchen Renovations &mdash; Design &amp; Build</p>
     <h1 class="pg-title" tabindex="-1">The room everything <span class="serif">revolves around</span></h1>
     <p class="pg-lead">A kitchen planned around cooking, gathering and everyday life — layout, joinery, appliances and finishes decided together, then made and fitted by one team.</p>
-    <p class="svc-hero-cta"><a class="pg-btn gold" href="#/contact" data-contact-service="Kitchen renovation">Discuss Your Project</a><a class="pg-btn svc-ghost" href="#/services">All Services</a></p>
+    <p class="svc-hero-cta"><a class="pg-btn gold" href="contact/" data-contact-service="Kitchen renovation">Discuss Your Project</a><a class="pg-btn svc-ghost" href="services/">All Services</a></p>
   </div>
  </div>
  <section class="pg-sec">
@@ -2485,7 +2662,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="svc-step"><span class="pg-num">Step 03</span><h3>Written proposal</h3><p class="pg-body">Scope and pricing confirmed in writing after design. Kitchens vary too much by specification for honest guide prices.</p></div>
       <div class="svc-step"><span class="pg-num">Step 04</span><h3>Fit &amp; handover</h3><p class="pg-body">Fitting, worktops, finishing and snagging by one coordinated team, handed over ready to use.</p></div>
     </div>
-    <p style="margin-top:40px"><a class="pg-btn gold" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:40px"><a class="pg-btn gold" href="process/">See the Full Process</a></p>
   </div>
  </section>
  <section class="pg-sec">
@@ -2509,11 +2686,11 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h2 class="pg-h2">Other <span class="serif">services</span></h2>
     </div>
     <div class="pg-grid3 svc-others">
-      <a class="pg-card svc-other" href="#/services/house-extensions"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/loft-conversions"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/full-house-refurbishments"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/bathrooms"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/joinery"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/house-extensions/"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/loft-conversions/"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/full-house-refurbishments/"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/bathrooms/"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/joinery/"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
     </div>
   </div>
  </section>
@@ -2523,33 +2700,35 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>What should your kitchen <span class="serif">do better?</span></h2>
     <p>Tell us how you cook and gather, and what your current kitchen gets wrong. We will talk through what is possible.</p>
-    <a class="pg-btn gold" href="#/contact" data-contact-service="Kitchen renovation">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/" data-contact-service="Kitchen renovation">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-service-bathrooms" data-page="services/bathrooms" hidden>
+<!-- Template: Service: Bathrooms (/services/bathrooms/) -->
+<main class="page" id="page-service-bathrooms" data-page="services/bathrooms" data-template="services/bathrooms" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
-    <p class="svc-crumb"><a href="#/services">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Bathroom Renovations</span></p>
+    <p class="svc-crumb"><a href="services/">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Bathroom Renovations</span></p>
     <p class="pg-eyebrow">Bathroom Renovations &mdash; Design &amp; Build</p>
     <h1 class="pg-title" tabindex="-1">Calm, considered, <span class="serif">finished to the detail</span></h1>
     <p class="pg-lead">A bathroom where layout, waterproofing, tiling and fittings are treated as one design, not separate trades — so it feels calm on day one and stays sound for years.</p>
-    <p class="svc-hero-cta"><a class="pg-btn gold" href="#/contact" data-contact-service="Bathroom renovation">Discuss Your Project</a><a class="pg-btn svc-ghost" href="#/services">All Services</a></p>
+    <p class="svc-hero-cta"><a class="pg-btn gold" href="contact/" data-contact-service="Bathroom renovation">Discuss Your Project</a><a class="pg-btn svc-ghost" href="services/">All Services</a></p>
   </div>
  </div>
  <section class="pg-sec">
@@ -2618,7 +2797,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="svc-step"><span class="pg-num">Step 03</span><h3>Written proposal</h3><p class="pg-body">Scope and pricing confirmed in writing after design — no guide prices we cannot stand behind.</p></div>
       <div class="svc-step"><span class="pg-num">Step 04</span><h3>Fit &amp; handover</h3><p class="pg-body">Fitting, tiling, sealing, snagging and handover by one coordinated team.</p></div>
     </div>
-    <p style="margin-top:40px"><a class="pg-btn gold" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:40px"><a class="pg-btn gold" href="process/">See the Full Process</a></p>
   </div>
  </section>
  <section class="pg-sec">
@@ -2642,11 +2821,11 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h2 class="pg-h2">Other <span class="serif">services</span></h2>
     </div>
     <div class="pg-grid3 svc-others">
-      <a class="pg-card svc-other" href="#/services/house-extensions"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/loft-conversions"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/full-house-refurbishments"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/kitchens"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/joinery"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/house-extensions/"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/loft-conversions/"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/full-house-refurbishments/"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/kitchens/"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/joinery/"><div class="ph-wrap"><img class="ph" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy"><div class="badges"><span class="badge type">Joinery</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bespoke Joinery &amp; Finishing</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
     </div>
   </div>
  </section>
@@ -2656,33 +2835,35 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>A calmer bathroom <span class="serif">starts here</span></h2>
     <p>Tell us about your bathroom and how you use it. The first step is a conversation about layout, not a sales pitch.</p>
-    <a class="pg-btn gold" href="#/contact" data-contact-service="Bathroom renovation">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/" data-contact-service="Bathroom renovation">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-service-joinery" data-page="services/joinery" hidden>
+<!-- Template: Service: Joinery (/services/joinery/) -->
+<main class="page" id="page-service-joinery" data-page="services/joinery" data-template="services/joinery" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/service-joinery.jpg.b64" alt="Bespoke fitted wardrobe joinery with shelving and drawers" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
-    <p class="svc-crumb"><a href="#/services">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Bespoke Joinery &amp; Finishing</span></p>
+    <p class="svc-crumb"><a href="services/">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">Bespoke Joinery &amp; Finishing</span></p>
     <p class="pg-eyebrow">Bespoke Joinery &amp; Finishing &mdash; Design &amp; Build</p>
     <h1 class="pg-title" tabindex="-1">Storage and detail, <span class="serif">made for your home</span></h1>
     <p class="pg-lead">Fitted wardrobes, shelving, alcove units and finishing joinery measured, made and fitted to the millimetre your rooms allow — designed with the room, not dropped into it.</p>
-    <p class="svc-hero-cta"><a class="pg-btn gold" href="#/contact" data-contact-service="Bespoke joinery & finishing">Discuss Your Project</a><a class="pg-btn svc-ghost" href="#/services">All Services</a></p>
+    <p class="svc-hero-cta"><a class="pg-btn gold" href="contact/" data-contact-service="Bespoke joinery & finishing">Discuss Your Project</a><a class="pg-btn svc-ghost" href="services/">All Services</a></p>
   </div>
  </div>
  <section class="pg-sec">
@@ -2751,7 +2932,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="svc-step"><span class="pg-num">Step 03</span><h3>Written proposal</h3><p class="pg-body">Scope and pricing confirmed in writing after design, because bespoke work cannot be honestly priced from a list.</p></div>
       <div class="svc-step"><span class="pg-num">Step 04</span><h3>Make, fit &amp; handover</h3><p class="pg-body">Made, fitted, finished in place and snagged before handover by one team.</p></div>
     </div>
-    <p style="margin-top:40px"><a class="pg-btn gold" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:40px"><a class="pg-btn gold" href="process/">See the Full Process</a></p>
   </div>
  </section>
  <section class="pg-sec">
@@ -2775,11 +2956,11 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h2 class="pg-h2">Other <span class="serif">services</span></h2>
     </div>
     <div class="pg-grid3 svc-others">
-      <a class="pg-card svc-other" href="#/services/house-extensions"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/loft-conversions"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/full-house-refurbishments"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/kitchens"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
-      <a class="pg-card svc-other" href="#/services/bathrooms"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/house-extensions/"><div class="ph-wrap"><img class="ph" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy"><div class="badges"><span class="badge type">Extension</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>House Extensions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/loft-conversions/"><div class="ph-wrap"><img class="ph" src="assets/service-loft.jpg.b64" alt="A converted loft bedroom with sloped ceiling and skylights" loading="lazy"><div class="badges"><span class="badge type">Loft</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Loft Conversions</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/full-house-refurbishments/"><div class="ph-wrap"><img class="ph" src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy"><div class="badges"><span class="badge type">Refurbishment</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Full House Refurbishments</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/kitchens/"><div class="ph-wrap"><img class="ph" src="assets/hero-kitchen.jpg.b64" alt="A premium open-plan kitchen-diner with island seating" loading="lazy"><div class="badges"><span class="badge type">Kitchen</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Kitchen Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
+      <a class="pg-card svc-other" href="services/bathrooms/"><div class="ph-wrap"><img class="ph" src="assets/service-bathroom.jpg.b64" alt="A bathroom with freestanding bath, walk-in shower and vanity" loading="lazy"><div class="badges"><span class="badge type">Bathroom</span><span class="badge mode">Design &amp; Build</span></div></div><div class="pg-card-body"><h3>Bathroom Renovations</h3><span class="pg-link">Explore this service <span aria-hidden="true">&rarr;</span></span></div></a>
     </div>
   </div>
  </section>
@@ -2789,26 +2970,28 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Which corner is <span class="serif">wasted space?</span></h2>
     <p>Tell us about the alcove, eaves or wall that never quite works. We will talk through what made-to-measure could do with it.</p>
-    <a class="pg-btn gold" href="#/contact" data-contact-service="Bespoke joinery & finishing">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/" data-contact-service="Bespoke joinery & finishing">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-projects" data-page="projects" hidden>
+<!-- Template: Page: Projects (/projects/) -->
+<main class="page" id="page-projects" data-page="projects" data-template="projects" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/hero-extension.jpg.b64" alt="A UK brick house with a rear extension and bi-fold doors opening onto the garden" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
     <p class="pg-eyebrow">Projects &mdash; Design &amp; Build</p>
@@ -2851,7 +3034,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div><span class="pg-num">03</span><h3 style="font-family:var(--sans);font-size:22px;font-weight:500;margin:14px 0 10px">Lived in &amp; loved</h3>
       <p class="pg-body">The result is a home that works the way you live &mdash; light, flow and storage planned in from the start, finished with our signature care.</p></div>
     </div>
-    <p style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn gold" href="#/process">See the Full Process</a><a class="pg-btn svc-ghost" href="#/services">Explore Services</a></p>
+    <p style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn gold" href="process/">See the Full Process</a><a class="pg-btn svc-ghost" href="services/">Explore Services</a></p>
   </div>
  </section>
  <section class="pg-cta">
@@ -2860,33 +3043,35 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Could your home be <span class="serif">next?</span></h2>
     <p>Tell us about your home and the space you are dreaming of. We will talk it through honestly.</p>
-    <a class="pg-btn gold" href="#/contact">Discuss Your Project</a>
+    <a class="pg-btn gold" href="contact/">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
-<main class="page" id="page-project-detail" data-page="project-detail" hidden>
+<!-- Template: Project Detail (/projects/<project>/) -->
+<main class="page" id="page-project-detail" data-page="project-detail" data-template="project-detail" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" id="prjHeroImg" src="assets/hero-extension.jpg.b64" alt="" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
-    <p class="svc-crumb"><a href="#/projects">Projects</a> <span aria-hidden="true">/</span> <span id="prjCrumb" aria-current="page"></span></p>
+    <p class="svc-crumb"><a href="projects/">Projects</a> <span aria-hidden="true">/</span> <span id="prjCrumb" aria-current="page"></span></p>
     <p class="pg-eyebrow" id="prjEyebrow"></p>
     <h1 class="pg-title prj-detail-title" id="prjTitle" tabindex="-1"></h1>
     <p class="pg-lead" id="prjLead"></p>
-    <p class="svc-hero-cta"><a class="pg-btn gold" id="prjCta" href="#/contact" data-contact-service="">Discuss Your Project</a><a class="pg-btn svc-ghost" href="#/projects">All Projects</a></p>
+    <p class="svc-hero-cta"><a class="pg-btn gold" id="prjCta" href="contact/" data-contact-service="">Discuss Your Project</a><a class="pg-btn svc-ghost" href="projects/">All Projects</a></p>
   </div>
  </div>
  <section class="pg-sec">
@@ -2907,7 +3092,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <h2 class="pg-h2">Design, build, <span class="serif">finishing</span></h2>
     </div>
     <div class="pg-grid3" id="prjBreakdown"></div>
-    <p style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn gold" id="prjServiceLink" href="#/services">Explore This Service</a><a class="pg-btn svc-ghost" href="#/process">See the Full Process</a></p>
+    <p style="margin-top:40px;display:flex;flex-wrap:wrap;gap:14px"><a class="pg-btn gold" id="prjServiceLink" href="services/">Explore This Service</a><a class="pg-btn svc-ghost" href="process/">See the Full Process</a></p>
   </div>
  </section>
  <section class="pg-sec white">
@@ -2925,27 +3110,29 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   <div class="in">
     <h2>Imagine this in <span class="serif">your home</span></h2>
     <p>Tell us about your home and the space you are dreaming of. The first step is a conversation, not a commitment.</p>
-    <a class="pg-btn gold" id="prjCta2" href="#/contact" data-contact-service="">Discuss Your Project</a>
+    <a class="pg-btn gold" id="prjCta2" href="contact/" data-contact-service="">Discuss Your Project</a>
   </div>
  </section>
 </main>
 
 
-<main class="page" id="page-privacy" data-page="privacy" hidden>
+<!-- Template: Page: Privacy Policy (/privacy-policy/) -->
+<main class="page" id="page-privacy-policy" data-page="privacy-policy" data-template="privacy-policy" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/about-period-homes.jpg.b64" alt="Photo of London period terraced homes" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button type="button" class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button type="button" class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
     <p class="pg-eyebrow">AA Signature Homes</p>
@@ -2969,21 +3156,23 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
  </div></section>
 </main>
 
-<main class="page" id="page-terms" data-page="terms" hidden>
+<!-- Template: Page: Terms (/terms/) -->
+<main class="page" id="page-terms" data-page="terms" data-template="terms" hidden>
  <div class="pg-hero">
   <img class="pg-hero-bg" src="assets/inquiry-home.jpg.b64" alt="A transformed home exterior with garden and glass extension" loading="lazy" decoding="async">
   <div class="pg-hero-shade" aria-hidden="true"></div>
-  <header class="pg-head">
-    <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+  <!-- Template Part: Header -->
+  <header class="pg-head" data-template-part="header">
+    <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
     <nav class="h-nav" aria-label="Main">
-      <a href="#/" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
-      <a href="#/about" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
-      <a href="#/services" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-      <a href="#/projects" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
-      <a href="#/process" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-      <a href="#/contact" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
+      <a href="./" data-nav="home"><span class="roll"><span>Home</span><span>Home</span></span></a>
+      <a href="about/" data-nav="about"><span class="roll"><span>About</span><span>About</span></span></a>
+      <a href="services/" data-nav="services"><span class="roll"><span>Services</span><span>Services</span></span></a>
+      <a href="projects/" data-nav="projects"><span class="roll"><span>Projects</span><span>Projects</span></span></a>
+      <a href="process/" data-nav="process"><span class="roll"><span>Process</span><span>Process</span></span></a>
+      <a href="contact/" data-nav="contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
     </nav>
-    <div class="h-cta-group"><a class="h-pill" href="#/contact">Discuss Your Project</a><button type="button" class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
+    <div class="h-cta-group"><a class="h-pill" href="contact/">Discuss Your Project</a><button type="button" class="h-burger js-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 29 19" aria-hidden="true"><path d="M 17 8 L 29 8" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/><path d="M 0 18 L 29 18" fill="transparent" stroke-width="2" stroke="#fff" stroke-miterlimit="10"/></svg></button></div>
   </header>
   <div class="pg-hero-copy">
     <p class="pg-eyebrow">AA Signature Homes</p>
@@ -3007,13 +3196,13 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
  </div></section>
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer id="contact">
+<!-- Template Part: Footer -->
+<footer id="contact" data-template-part="footer">
   <div class="foot-wm" aria-hidden="true">Signature</div>
   <div class="foot-inner">
     <div class="foot-main">
       <div class="foot-brand">
-        <a class="foot-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664" loading="lazy" decoding="async"></a>
+        <a class="foot-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664" loading="lazy" decoding="async"></a>
         <p class="foot-tagline">Your Home. Your Vision. Our Signature.</p>
         <p class="foot-brand-desc">A London design-and-build team for extensions, lofts, refurbishments, kitchens, bathrooms and bespoke joinery &mdash; designed, built and finished under one roof.</p>
         <div class="foot-socials soc-row"><a class="soc-link" href="#" aria-label="AA Signature Homes on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a></div>
@@ -3021,24 +3210,24 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="foot-col">
         <h2 class="foot-head">Explore</h2>
         <nav aria-label="Footer">
-          <a class="foot-link" href="#/" data-nav="home">Home</a>
-          <a class="foot-link" href="#/about" data-nav="about">About</a>
-          <a class="foot-link" href="#/services" data-nav="services">Services</a>
-          <a class="foot-link" href="#/projects" data-nav="projects">Projects</a>
-          <a class="foot-link" href="#/process" data-nav="process">Process</a>
+          <a class="foot-link" href="./" data-nav="home">Home</a>
+          <a class="foot-link" href="about/" data-nav="about">About</a>
+          <a class="foot-link" href="services/" data-nav="services">Services</a>
+          <a class="foot-link" href="projects/" data-nav="projects">Projects</a>
+          <a class="foot-link" href="process/" data-nav="process">Process</a>
           <a class="foot-link" href="#testimonials">Testimonials</a>
-          <a class="foot-link" href="#/contact" data-nav="contact">Contact</a>
+          <a class="foot-link" href="contact/" data-nav="contact">Contact</a>
         </nav>
       </div>
       <div class="foot-col">
         <h2 class="foot-head">Services</h2>
         <nav aria-label="Services">
-          <a class="foot-link" href="#/services/house-extensions">House Extensions</a>
-          <a class="foot-link" href="#/services/loft-conversions">Loft Conversions</a>
-          <a class="foot-link" href="#/services/full-house-refurbishments">Full House Refurbishments</a>
-          <a class="foot-link" href="#/services/kitchens">Kitchen Renovations</a>
-          <a class="foot-link" href="#/services/bathrooms">Bathroom Renovations</a>
-          <a class="foot-link" href="#/services/joinery">Bespoke Joinery &amp; Finishing</a>
+          <a class="foot-link" href="services/house-extensions/">House Extensions</a>
+          <a class="foot-link" href="services/loft-conversions/">Loft Conversions</a>
+          <a class="foot-link" href="services/full-house-refurbishments/">Full House Refurbishments</a>
+          <a class="foot-link" href="services/kitchens/">Kitchen Renovations</a>
+          <a class="foot-link" href="services/bathrooms/">Bathroom Renovations</a>
+          <a class="foot-link" href="services/joinery/">Bespoke Joinery &amp; Finishing</a>
         </nav>
       </div>
       <div class="foot-col foot-contact-col">
@@ -3048,7 +3237,7 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
           <p><span class="k">Phone</span><a class="v" href="tel:+442079460018">020 7946 0018</a></p>
           <p><span class="k">Based in</span><span class="v">London, United Kingdom</span></p>
         </div>
-        <a class="foot-cta" href="#/contact">Discuss Your Project <span aria-hidden="true">&rarr;</span></a>
+        <a class="foot-cta" href="contact/">Discuss Your Project <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
     <div class="foot-news-band">
@@ -3069,8 +3258,8 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="foot-bar">
         <span class="foot-copy">&copy; 2026 AA Signature Homes. All rights reserved.</span>
         <div class="foot-legal">
-          <a href="#/privacy">Privacy Policy</a>
-          <a href="#/terms">Terms &amp; Conditions</a>
+          <a href="privacy-policy/">Privacy Policy</a>
+          <a href="terms/">Terms &amp; Conditions</a>
           <button type="button" class="foot-top" id="footTop">Back to top <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
         </div>
       </div>
@@ -3078,9 +3267,10 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
   </div>
 </footer>
 
-  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Main menu" aria-hidden="true" inert>
+  <!-- Template Part: Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" data-template-part="mobile-menu" role="dialog" aria-modal="true" aria-label="Main menu" aria-hidden="true" inert>
     <div class="mm-head">
-      <a class="h-logo" href="#/" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
+      <a class="h-logo" href="./" aria-label="AA Signature Homes — home"><img class="aa-logo" src="assets/logo.png.b64" alt="AA Signature Homes" width="1256" height="664"></a>
       <button class="mm-close" id="mmClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
     </div>
     <div class="mm-scroll">
@@ -3088,13 +3278,13 @@ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(
       <div class="mm-media"><img src="assets/hero-refurbishment.jpg.b64" alt="A refurbished period-home living room with fireplace" loading="lazy" decoding="async"></div>
       <div class="mm-right">
     <nav aria-label="Menu">
-      <a href="#/" data-nav="home">Home</a><a href="#/about" data-nav="about">About</a><a href="#/services" data-nav="services">Services</a><a href="#/projects" data-nav="projects">Projects</a><a href="#/process" data-nav="process">Process</a><a href="#testimonials">Testimonials</a><a href="#/contact" data-nav="contact">Contact</a>
+      <a href="./" data-nav="home">Home</a><a href="about/" data-nav="about">About</a><a href="services/" data-nav="services">Services</a><a href="projects/" data-nav="projects">Projects</a><a href="process/" data-nav="process">Process</a><a href="#testimonials">Testimonials</a><a href="contact/" data-nav="contact">Contact</a>
     </nav>
     <div class="mm-contact">
       <a href="mailto:support@aasignaturehomes.uk">support@aasignaturehomes.uk</a>
       <a href="tel:+442079460018">020 7946 0018</a>
       <span>London, United Kingdom</span>
-      <div class="mm-contact-row"><div class="soc-row"><a class="soc-link" href="#" aria-label="AA Signature Homes on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a></div><a class="h-pill" href="#/contact">Discuss Your Project</a></div>
+      <div class="mm-contact-row"><div class="soc-row"><a class="soc-link" href="#" aria-label="AA Signature Homes on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.3v3h2.4v7h2.8z"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></a><a class="soc-link" href="#" aria-label="AA Signature Homes on YouTube"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a></div><a class="h-pill" href="contact/">Discuss Your Project</a></div>
     </div>
       </div>
     </div>
@@ -3114,19 +3304,19 @@ var L_BED='<svg class="ic-bed" viewBox="0 0 20 14" aria-hidden="true"><path d="M
 var L_BATH='<svg class="ic-bath" viewBox="0 0 20 16" aria-hidden="true"><path d="M 3.995 15.4 C 3.931 15.396 3.868 15.381 3.809 15.351 C 3.569 15.234 3.467 14.94 3.582 14.696 L 4.05 13.638 C 3.173 13.369 2.451 12.969 1.86 12.392 C 0.677 11.24 0.11 9.476 0.001 7.069 C -0.012 6.79 0.208 6.556 0.484 6.556 L 2.691 6.556 L 2.691 2.851 C 2.691 2.044 3.043 1.416 3.569 1.002 C 4.083 0.598 4.745 0.407 5.384 0.4 C 6.022 0.394 6.686 0.571 7.202 0.965 C 7.732 1.369 8.088 1.99 8.088 2.792 L 8.088 3.009 L 8.851 3.009 C 9.116 3.009 9.334 3.23 9.334 3.499 C 9.334 3.77 9.116 3.99 8.851 3.99 L 6.129 3.99 C 5.863 3.99 5.646 3.77 5.646 3.499 C 5.646 3.23 5.863 3.009 6.129 3.009 L 7.121 3.009 L 7.121 2.792 C 7.121 2.315 6.921 1.979 6.621 1.75 C 6.306 1.509 5.863 1.376 5.393 1.381 C 4.925 1.385 4.479 1.527 4.162 1.777 C 3.859 2.016 3.658 2.363 3.658 2.851 L 3.658 6.556 L 18.517 6.556 C 18.792 6.556 19.012 6.79 18.999 7.069 C 18.89 9.476 18.323 11.24 17.14 12.392 C 16.844 12.681 16.515 12.925 16.156 13.129 L 15.194 13.535 L 15.743 14.697 C 15.858 14.941 15.756 15.234 15.515 15.351 C 15.454 15.381 15.391 15.396 15.329 15.4 C 15.141 15.407 14.957 15.304 14.87 15.12 L 14.236 13.778 L 13.622 13.904 C 13.139 13.964 12.627 13.991 12.085 13.991 L 6.917 13.991 C 6.374 13.991 5.861 13.964 5.378 13.904 L 5.061 13.839 L 4.455 15.121 C 4.367 15.304 4.183 15.407 3.995 15.4 Z M 12.085 13.01 C 14.146 13.01 15.55 12.583 16.471 11.684 C 17.278 10.898 17.789 9.68 17.975 7.848 L 18 7.536 L 0.998 7.536 L 1.024 7.848 C 1.21 9.68 1.72 10.898 2.529 11.684 C 3.452 12.583 4.856 13.01 6.917 13.01 Z" fill="#c7c7c7"/></svg>';
 
 var PROPS=[
- {img:'assets/service-extension.jpg.b64',alt:'A brick house with a rear extension and bi-fold doors opening onto the garden',type:'Extension',mode:'build',title:'House Extensions',city:'More space, designed around how you live',meta:['Design','Build','Finish'],price:'Explore \u2192',href:'#/services/house-extensions'},
- {img:'assets/service-loft.jpg.b64',alt:'A converted loft bedroom with sloped ceiling and skylights',type:'Loft',mode:'build',title:'Loft Conversions',city:'Turn unused roof space into real rooms',meta:['Plan','Build','Finish'],price:'Explore \u2192',href:'#/services/loft-conversions'},
- {img:'assets/service-refurbishment.jpg.b64',alt:'A renovated period-home interior with bay window and fireplace',type:'Refurbishment',mode:'build',title:'Full House Refurbishments',city:'One coordinated team, start to handover',meta:['Design','Build','Handover'],price:'Explore \u2192',href:'#/services/full-house-refurbishments'},
- {img:'assets/service-kitchen.jpg.b64',alt:'A fitted kitchen with island seating and built-in ovens',type:'Kitchen',mode:'interior',title:'Kitchen Renovations',city:'The room everything else revolves around',meta:['Design','Joinery','Finish'],price:'Explore \u2192',href:'#/services/kitchens'},
- {img:'assets/service-bathroom.jpg.b64',alt:'A bathroom with freestanding bath, walk-in shower and vanity',type:'Bathroom',mode:'interior',title:'Bathroom Renovations',city:'Calm, considered, finished to the detail',meta:['Design','Fit','Finish'],price:'Explore \u2192',href:'#/services/bathrooms'},
- {img:'assets/service-joinery.jpg.b64',alt:'Bespoke fitted wardrobe joinery with shelving and drawers',type:'Joinery',mode:'interior',title:'Bespoke Joinery & Finishing',city:'Storage and detail made for your home',meta:['Design','Make','Fit'],price:'Explore \u2192',href:'#/services/joinery'}
+ {img:'assets/service-extension.jpg.b64',alt:'A brick house with a rear extension and bi-fold doors opening onto the garden',type:'Extension',mode:'build',title:'House Extensions',city:'More space, designed around how you live',meta:['Design','Build','Finish'],price:'Explore \u2192',href:'services/house-extensions/'},
+ {img:'assets/service-loft.jpg.b64',alt:'A converted loft bedroom with sloped ceiling and skylights',type:'Loft',mode:'build',title:'Loft Conversions',city:'Turn unused roof space into real rooms',meta:['Plan','Build','Finish'],price:'Explore \u2192',href:'services/loft-conversions/'},
+ {img:'assets/service-refurbishment.jpg.b64',alt:'A renovated period-home interior with bay window and fireplace',type:'Refurbishment',mode:'build',title:'Full House Refurbishments',city:'One coordinated team, start to handover',meta:['Design','Build','Handover'],price:'Explore \u2192',href:'services/full-house-refurbishments/'},
+ {img:'assets/service-kitchen.jpg.b64',alt:'A fitted kitchen with island seating and built-in ovens',type:'Kitchen',mode:'interior',title:'Kitchen Renovations',city:'The room everything else revolves around',meta:['Design','Joinery','Finish'],price:'Explore \u2192',href:'services/kitchens/'},
+ {img:'assets/service-bathroom.jpg.b64',alt:'A bathroom with freestanding bath, walk-in shower and vanity',type:'Bathroom',mode:'interior',title:'Bathroom Renovations',city:'Calm, considered, finished to the detail',meta:['Design','Fit','Finish'],price:'Explore \u2192',href:'services/bathrooms/'},
+ {img:'assets/service-joinery.jpg.b64',alt:'Bespoke fitted wardrobe joinery with shelving and drawers',type:'Joinery',mode:'interior',title:'Bespoke Joinery & Finishing',city:'Storage and detail made for your home',meta:['Design','Make','Fit'],price:'Explore \u2192',href:'services/joinery/'}
 ];
 var grid=document.getElementById('propGrid');
 function kebab(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
 PROPS.forEach(function(p){
   var el=document.createElement('a');el.className='prop-card';el.dataset.mode=p.mode;
-  el.href=p.href;el.setAttribute('aria-label',p.title+' — explore this service');
-  el.innerHTML='<div class="prop-card-in"><div class="prop-media"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async"><div class="badges"><span class="badge type">'+p.type+'</span><span class="badge mode">Design &amp; Build</span></div></div>'
+  el.href=window.__aaUrl(p.href);el.setAttribute('aria-label',p.title+' — explore this service');
+  el.innerHTML='<div class="prop-card-in"><div class="prop-media"><img src="'+window.__aaAsset(p.img)+'" alt="'+p.alt+'" loading="lazy" decoding="async"><div class="badges"><span class="badge type">'+p.type+'</span><span class="badge mode">Design &amp; Build</span></div></div>'
    +'<div class="prop-body"><h3 class="prop-title">'+p.title+'</h3><div class="loc-line">'+L_PIN+'<span>'+p.city+'</span></div>'
    +'<div class="prop-divider" aria-hidden="true"></div>'
    +'<div class="prop-meta"><span class="m">'+p.meta[0]+'</span><span class="m">'+p.meta[1]+'</span><span class="m">'+p.meta[2]+'</span><span class="prop-price">'+p.price+'</span></div></div></div>';
@@ -3158,9 +3348,9 @@ if(initFilter==='build'||initFilter==='interior')applyFilter(initFilter,false);
 
 /* hero featured slider — swaps the whole hero background plus card contents */
 var FEAT=[
- {type:'Extensions',area:'Design & build',city:'London',href:'#/services/house-extensions',label:'House Extensions',head:['More Space.','Beautifully Built.']},
- {type:'Kitchens',area:'Interiors & joinery',city:'London',href:'#/services/kitchens',label:'Kitchen Renovations',head:['The Kitchen','Your Home Deserves.']},
- {type:'Refurbishments',area:'Whole-home',city:'London',href:'#/services/full-house-refurbishments',label:'Full House Refurbishments',head:['Your Home.','Reimagined.']}
+ {type:'Extensions',area:'Design & build',city:'London',href:'services/house-extensions/',label:'House Extensions',head:['More Space.','Beautifully Built.']},
+ {type:'Kitchens',area:'Interiors & joinery',city:'London',href:'services/kitchens/',label:'Kitchen Renovations',head:['The Kitchen','Your Home Deserves.']},
+ {type:'Refurbishments',area:'Whole-home',city:'London',href:'services/full-house-refurbishments/',label:'Full House Refurbishments',head:['Your Home.','Reimagined.']}
 ];
 var heroBgs=document.querySelectorAll('.hero-bg');
 var heroBgsWrap=document.querySelector('.hero-bgs');
@@ -3202,7 +3392,7 @@ function setFeat(i,dir){
  /* card links to the now-current slide's service page — updated in the
     same tick as the title, so a click mid-transition lands correctly */
  var fcCard=document.getElementById('fcCard');
- if(fcCard){fcCard.setAttribute('href',f.href);fcCard.setAttribute('aria-label','View '+f.label+' service');}
+ if(fcCard){fcCard.setAttribute('href',window.__aaUrl(f.href));fcCard.setAttribute('aria-label','View '+f.label+' service');}
  var count=document.getElementById('fcCount');count.textContent=(fi+1)+'/3';
  fcSegs.forEach(function(s,idx){s.classList.toggle('on',idx<=fi);});
  if(!reduce&&document.body.animate){
@@ -3399,7 +3589,7 @@ if(heroEl&&!reduceMotion){
  })();
  window.addEventListener('scroll',hxKick,{passive:true});
  window.addEventListener('resize',hxKick);
- window.addEventListener('hashchange',function(){setTimeout(hxKick,60);});
+ window.addEventListener('popstate',function(){setTimeout(hxKick,60);});
  hxKick();
 }
 
@@ -3410,17 +3600,17 @@ var DISC_SVG='<svg viewBox="0 0 62 62" aria-hidden="true"><path d="M 31 62 C 13.
 
 /* spaces cards — link to project enquiry */
 var LOCS=[
- {img:'assets/space-kitchen.jpg.b64',alt:'Fitted kitchen with island seating',name:'Kitchens',tags:'Design \u00b7 Joinery \u00b7 Finishing',href:'#/services/kitchens'},
- {img:'assets/space-bathroom.jpg.b64',alt:'Bathroom with freestanding bath and walk-in shower',name:'Bathrooms',tags:'Calm \u00b7 Considered \u00b7 Detailed',href:'#/services/bathrooms'},
- {img:'assets/space-extension.jpg.b64',alt:'Glass house extension opening onto a garden',name:'Extensions',tags:'Space \u00b7 Light \u00b7 Flow',href:'#/services/house-extensions'},
- {img:'assets/space-loft.jpg.b64',alt:'Converted loft bedroom with skylights',name:'Loft Conversions',tags:'Rooms \u00b7 Storage \u00b7 Light',href:'#/services/loft-conversions'},
- {img:'assets/space-living.jpg.b64',alt:'Refurbished living space with bay windows',name:'Living Spaces',tags:'Refurbishment \u00b7 Layout \u00b7 Finish',href:'#/services/full-house-refurbishments'},
- {img:'assets/space-exterior.jpg.b64',alt:'London period terraced homes',name:'Exterior & Finishing',tags:'Arrival \u00b7 Garden \u00b7 Detail',href:'#/services/joinery'}
+ {img:'assets/space-kitchen.jpg.b64',alt:'Fitted kitchen with island seating',name:'Kitchens',tags:'Design \u00b7 Joinery \u00b7 Finishing',href:'services/kitchens/'},
+ {img:'assets/space-bathroom.jpg.b64',alt:'Bathroom with freestanding bath and walk-in shower',name:'Bathrooms',tags:'Calm \u00b7 Considered \u00b7 Detailed',href:'services/bathrooms/'},
+ {img:'assets/space-extension.jpg.b64',alt:'Glass house extension opening onto a garden',name:'Extensions',tags:'Space \u00b7 Light \u00b7 Flow',href:'services/house-extensions/'},
+ {img:'assets/space-loft.jpg.b64',alt:'Converted loft bedroom with skylights',name:'Loft Conversions',tags:'Rooms \u00b7 Storage \u00b7 Light',href:'services/loft-conversions/'},
+ {img:'assets/space-living.jpg.b64',alt:'Refurbished living space with bay windows',name:'Living Spaces',tags:'Refurbishment \u00b7 Layout \u00b7 Finish',href:'services/full-house-refurbishments/'},
+ {img:'assets/space-exterior.jpg.b64',alt:'London period terraced homes',name:'Exterior & Finishing',tags:'Arrival \u00b7 Garden \u00b7 Detail',href:'services/joinery/'}
 ];
 var lg=document.getElementById('locGrid');
 LOCS.forEach(function(l){
- var a=document.createElement('a');a.className='loc-card';a.href=l.href;a.setAttribute('aria-label',l.name);
- a.innerHTML='<div class="loc-media"><img src="'+l.img+'" alt="'+l.alt+'" loading="lazy"></div>'
+ var a=document.createElement('a');a.className='loc-card';a.href=window.__aaUrl(l.href);a.setAttribute('aria-label',l.name);
+ a.innerHTML='<div class="loc-media"><img src="'+window.__aaAsset(l.img)+'" alt="'+l.alt+'" loading="lazy"></div>'
   +'<div class="loc-info"><div class="loc-name">'+PIN_SVG('#c7c7c7')+'<span>'+l.name+'</span></div>'
   +'<div class="loc-tags">'+l.tags+'</div></div>';
  lg.appendChild(a);
@@ -3439,12 +3629,12 @@ function revCard(r){
  var d=document.createElement('div');
  if(r.kind==='quote'){d.className='rev-card';
   d.innerHTML='<div class="rev-content"><div class="rev-author"><h4>'+r.title+'</h4></div>'
-   +'<figure class="rev-photo"><img src="'+r.ava+'" alt="'+r.alt+'" loading="lazy" style="object-position:'+r.pos+'"></figure>'
+   +'<figure class="rev-photo"><img src="'+window.__aaAsset(r.ava)+'" alt="'+r.alt+'" loading="lazy" style="object-position:'+r.pos+'"></figure>'
    +'<div class="rev-quote"><p>'+r.text+'</p>'
    +'<div class="rev-rating"><span class="nm">'+r.name+'</span><span class="rev-city">'+PIN_SVG('rgba(52,49,45,0.55)')+'<span>'+r.city+'</span></span></div></div></div>';
  }else{d.className='rev-media';d.setAttribute('role','button');d.setAttribute('aria-label','Play transformation video');
-  d.innerHTML='<video src="'+r.video+'" loop muted playsinline preload="none"></video>'
-   +'<img class="rev-poster" src="'+r.poster+'" alt="Kitchen extension transformation footage" loading="lazy">'
+  d.innerHTML='<video src="'+window.__aaAsset(r.video)+'" loop muted playsinline preload="none"></video>'
+   +'<img class="rev-poster" src="'+window.__aaAsset(r.poster)+'" alt="Kitchen extension transformation footage" loading="lazy">'
    +'<div class="rev-blur" aria-hidden="true"></div>'
    +'<span class="rev-disc" aria-hidden="true">'+DISC_SVG+'</span>'
    +'<div class="rev-cap"><span class="nm">'+r.name+'</span><span class="rev-city">'+PIN_SVG('#efe3cb')+'<span>'+r.city+'</span></span></div>';
@@ -3637,7 +3827,7 @@ var AA_PROJECTS=[
   img:'assets/hero-extension.jpg.b64',alt:'A UK brick house with a rear extension and bi-fold doors opening onto the garden',
   blurb:'A rear extension that opens the back of the house to the garden — light, flow and room to gather, planned with the existing home.',
   scope:'A single-storey rear extension: the back wall opened up, bi-fold doors to the garden, and a kitchen-diner that finally fits how the household lives. Structure, glazing and finishes are designed together so the new space feels like it was always part of the house.',
-  service:'House extension',serviceHref:'#/services/house-extensions',
+  service:'House extension',serviceHref:'services/house-extensions/',
   design:['Space planned around cooking, dining and garden access','Glazing and roofline designed for daylight','Materials chosen to sit comfortably with the existing house'],
   build:['Foundations, structure and roof coordinated by one team','Openings formed and supported safely','Services routed before walls are closed'],
   finishing:['Flooring run through old and new space','Kitchen and joinery fitted to the plan','Snagging and careful handover'],
@@ -3646,7 +3836,7 @@ var AA_PROJECTS=[
   img:'assets/space-extension.jpg.b64',alt:'A glass garden-room extension with seating beside a lawn',
   blurb:'A glazed garden room for sitting, working and watching the seasons — connected to the house, open to the garden.',
   scope:'A glazed garden-room extension: a calm, light-filled room for reading, working or gathering, with doors that open the whole space to the lawn in summer and keep it cosy in winter.',
-  service:'House extension',serviceHref:'#/services/house-extensions',
+  service:'House extension',serviceHref:'services/house-extensions/',
   design:['Orientation planned for light through the day','Glazing, shading and heating considered together','Furniture layout designed in from the start'],
   build:['Lightweight structure coordinated with the main house','Glazing installed and sealed properly','Electrics and heating integrated'],
   finishing:['Flooring and thresholds finished flush','Lighting for evenings in the garden room','Snagging and careful handover'],
@@ -3655,7 +3845,7 @@ var AA_PROJECTS=[
   img:'assets/service-loft.jpg.b64',alt:'A converted loft bedroom with sloped ceiling and skylights',
   blurb:'Unused roof space turned into a real bedroom — headroom, skylights and storage designed around the roof structure.',
   scope:'A loft conversion creating a principal bedroom under the eaves: skylights for daylight and stargazing, storage built into the awkward corners, and a staircase that arrives like it always belonged.',
-  service:'Loft conversion',serviceHref:'#/services/loft-conversions',
+  service:'Loft conversion',serviceHref:'services/loft-conversions/',
   design:['Layout planned around headroom and roof structure','Skylights positioned for light and privacy','Eaves storage designed in, not added later'],
   build:['Structure, insulation and stairs coordinated','Roof windows fitted and weathered properly','Electrics and heating extended to the new floor'],
   finishing:['Plaster, paint and flooring finished to match','Joinery fitted into the eaves','Snagging and careful handover'],
@@ -3664,7 +3854,7 @@ var AA_PROJECTS=[
   img:'assets/space-loft.jpg.b64',alt:'A warm loft bedroom with skylights, timber floor and fitted furniture',
   blurb:'A whole top floor reimagined as a suite — sleeping, dressing and bathing spaces planned as one.',
   scope:'The full top floor as a private suite: a generous bedroom under the slope, dressing storage built into the eaves, and bathroom space planned alongside rather than squeezed in afterwards.',
-  service:'Loft conversion',serviceHref:'#/services/loft-conversions',
+  service:'Loft conversion',serviceHref:'services/loft-conversions/',
   design:['Bedroom, dressing and bathroom planned together','Storage mapped to the roof geometry','Lighting layered for morning and evening'],
   build:['Structure and stairs coordinated by one team','Plumbing and electrics routed early','Insulation and ventilation done properly'],
   finishing:['Fitted furniture made for the slope','Flooring and paint finished throughout','Snagging and careful handover'],
@@ -3673,7 +3863,7 @@ var AA_PROJECTS=[
   img:'assets/service-refurbishment.jpg.b64',alt:'A renovated period-home interior with bay window and fireplace',
   blurb:'A whole period home brought back to life — character respected, comfort modernised, one team start to handover.',
   scope:'A full refurbishment of a period home: bay windows and fireplaces kept and celebrated, while layout, services and finishes are renewed room by room so the house works for modern life.',
-  service:'Full house refurbishment',serviceHref:'#/services/full-house-refurbishments',
+  service:'Full house refurbishment',serviceHref:'services/full-house-refurbishments/',
   design:['Whole-home design before work begins','Original features surveyed and protected','Materials and colours decided as one palette'],
   build:['Work sequenced room by room','Services renewed behind finished walls','One team accountable throughout'],
   finishing:['Decorating and flooring finished carefully','Details — handles, seals, switches — checked','Snagging and careful handover'],
@@ -3682,7 +3872,7 @@ var AA_PROJECTS=[
   img:'assets/space-living.jpg.b64',alt:'A bright refurbished living room with bay windows and timber floor',
   blurb:'The main living space re-planned for light and gathering — layout, lighting and finishes decided together.',
   scope:'A living-room transformation within a wider refurbishment: seating planned around the bay, lighting layered for evenings, and finishes that tie the room to the rest of the home.',
-  service:'Full house refurbishment',serviceHref:'#/services/full-house-refurbishments',
+  service:'Full house refurbishment',serviceHref:'services/full-house-refurbishments/',
   design:['Layout planned around how the room is used','Lighting designed in layers','Finishes matched to the wider home'],
   build:['Walls, floors and services made good','Joinery and media wall built in','Decorating sequenced with other rooms'],
   finishing:['Paint lines and flooring finished cleanly','Furniture layout set with the client','Snagging and careful handover'],
@@ -3691,7 +3881,7 @@ var AA_PROJECTS=[
   img:'assets/hero-kitchen.jpg.b64',alt:'A premium open-plan kitchen-diner with island seating',
   blurb:'Cooking, gathering and everyday life in one space — island, storage and light planned as a single design.',
   scope:'An open-plan kitchen-diner: an island for cooking and gathering, storage planned before units are chosen, and dining space that flows to the garden.',
-  service:'Kitchen renovation',serviceHref:'#/services/kitchens',
+  service:'Kitchen renovation',serviceHref:'services/kitchens/',
   design:['Layout and storage planned first','Island sized for cooking and seating','Lighting layered over worktop and table'],
   build:['Structure and services coordinated','Joinery and appliances fitted to plan','Worktops templated and installed'],
   finishing:['Handles, seals and paint finished','Appliances commissioned and checked','Snagging and careful handover'],
@@ -3700,7 +3890,7 @@ var AA_PROJECTS=[
   img:'assets/space-kitchen.jpg.b64',alt:'A fitted kitchen with timber cabinetry, marble worktop and island seating',
   blurb:'Warm timber cabinetry and calm stone surfaces — a kitchen designed to be cooked in every day.',
   scope:'A timber-led kitchen: full-height storage, a marble-topped island for two, and pendant lighting that makes the room glow in the evening.',
-  service:'Kitchen renovation',serviceHref:'#/services/kitchens',
+  service:'Kitchen renovation',serviceHref:'services/kitchens/',
   design:['Storage mapped to how you cook','Timber and stone palette decided together','Pendants and task lighting planned'],
   build:['Cabinetry made and fitted by one team','Services positioned before units close','Worktops templated to the millimetre'],
   finishing:['Joinery painted and finished in place','Handles aligned, doors adjusted','Snagging and careful handover'],
@@ -3709,7 +3899,7 @@ var AA_PROJECTS=[
   img:'assets/service-bathroom.jpg.b64',alt:'A bathroom with freestanding bath, walk-in shower and vanity',
   blurb:'Bath, shower and vanity in one calm layout — waterproofing, tiling and fittings treated as a single design.',
   scope:'A family bathroom that ends the morning queue: a freestanding bath, a proper walk-in shower, and vanity storage that keeps the room calm.',
-  service:'Bathroom renovation',serviceHref:'#/services/bathrooms',
+  service:'Bathroom renovation',serviceHref:'services/bathrooms/',
   design:['Layout for bath, shower and vanity together','Tiling and fittings chosen as one palette','Storage and mirrors planned in'],
   build:['Waterproofing done before tiling','Plumbing and electrics coordinated','Tiling set out from the focal wall'],
   finishing:['Seals, grout and fittings finished cleanly','Shower and bath tested before handover','Snagging and careful handover'],
@@ -3718,7 +3908,7 @@ var AA_PROJECTS=[
   img:'assets/space-bathroom.jpg.b64',alt:'A statement bathroom with freestanding bath, glass shower and mosaic feature wall',
   blurb:'A bathroom with a point of view — sculptural bath, glass shower and a feature wall, finished to the detail.',
   scope:'A statement bathroom: a sculptural freestanding bath, a glass-enclosed shower with a mosaic feature wall, and lighting that turns the daily routine into a ritual.',
-  service:'Bathroom renovation',serviceHref:'#/services/bathrooms',
+  service:'Bathroom renovation',serviceHref:'services/bathrooms/',
   design:['Feature wall and bath as focal points','Lighting planned for morning and evening','Vanity storage kept calm and closed'],
   build:['Waterproofing and drainage done properly','Glass measured and fitted precisely','Tiling set out around the feature wall'],
   finishing:['Seals and grout finished immaculately','Fittings tested, mirrors aligned','Snagging and careful handover'],
@@ -3727,7 +3917,7 @@ var AA_PROJECTS=[
   img:'assets/service-joinery.jpg.b64',alt:'Bespoke fitted wardrobe joinery with shelving and drawers',
   blurb:'Wardrobes measured, made and fitted to your exact space — hanging, shelving and drawers where you need them.',
   scope:'Fitted wardrobes along a bedroom wall: hanging space, shelving and drawers mapped to the clothes they will hold, finished to match the room.',
-  service:'Bespoke joinery & finishing',serviceHref:'#/services/joinery',
+  service:'Bespoke joinery & finishing',serviceHref:'services/joinery/',
   design:['Interior mapped to your wardrobe','Doors and finishes matched to the room','Lighting integrated where needed'],
   build:['Carcasses made to the exact space','Fitted level, plumb and secure','Doors hung and adjusted'],
   finishing:['Painted and finished in place','Handles aligned to the millimetre','Snagging and careful handover'],
@@ -3736,7 +3926,7 @@ var AA_PROJECTS=[
   img:'assets/team-joinery.jpg.b64',alt:'Walk-in dressing joinery with timber shelving, drawers and hanging rails',
   blurb:'A dressing space with a place for everything — timber shelving, deep drawers and lit hanging rails.',
   scope:'A walk-in dressing area: open timber shelving, deep drawers and illuminated hanging rails, designed around the daily ritual of getting ready.',
-  service:'Bespoke joinery & finishing',serviceHref:'#/services/joinery',
+  service:'Bespoke joinery & finishing',serviceHref:'services/joinery/',
   design:['Zones for hanging, folding and shoes','Lighting integrated into shelving','Timber and colour palette decided together'],
   build:['Joinery made and fitted by one team','Rails, drawers and shelves aligned','Electrics for lighting coordinated'],
   finishing:['Timber finished and protected','Drawers adjusted to glide evenly','Snagging and careful handover'],
@@ -3744,7 +3934,7 @@ var AA_PROJECTS=[
 ];
 function aaEsc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function aaProjectCard(p){
-  return '<a class="pg-card prj-card" data-cat="'+p.cat+'" href="#/projects/'+p.slug+'" aria-label="'+aaEsc(p.title)+' — view project details">'
+  return '<a class="pg-card prj-card" data-cat="'+p.cat+'" href="'+window.__aaUrl('projects/'+p.slug+'/')+'" aria-label="'+aaEsc(p.title)+' — view project details">'
    +'<div class="ph-wrap"><img class="ph" src="'+p.img+'" alt="'+aaEsc(p.alt)+'" loading="lazy"><div class="badges"><span class="badge type">'+p.catLabel+'</span><span class="badge mode">Design &amp; Build</span></div></div>'
    +'<div class="pg-card-body"><span class="prj-cat">'+p.catLabel+'</span><h3>'+aaEsc(p.title)+'</h3><p>'+aaEsc(p.blurb)+'</p>'
    +'<span class="prj-label">'+aaEsc(p.service)+'</span>'
@@ -3777,7 +3967,7 @@ window.__aaRenderProject=function(slug){
   if(!p)return false;
   window.__aaProjectTitle=p.title+' | AA Signature Homes';
   var hero=document.getElementById('prjHeroImg');
-  hero.src=p.img;hero.alt=p.alt;
+  hero.src=window.__aaAsset(p.img);hero.alt=p.alt;
   document.getElementById('prjCrumb').textContent=p.title;
   document.getElementById('prjEyebrow').textContent=p.catLabel+' — Design & Build project';
   document.getElementById('prjTitle').textContent=p.title;
@@ -3785,9 +3975,9 @@ window.__aaRenderProject=function(slug){
   document.getElementById('prjScope').textContent=p.scope;
   ['prjCta','prjCta2'].forEach(function(id){document.getElementById(id).setAttribute('data-contact-service',p.service);});
   var svc=document.getElementById('prjServiceLink');
-  svc.href=p.serviceHref;svc.textContent='Explore '+p.catLabel+' Service';
+  svc.href=window.__aaUrl(p.serviceHref);svc.textContent='Explore '+p.catLabel+' Service';
   document.getElementById('prjGallery').innerHTML=p.gallery.map(function(g){
-    return '<figure class="svc-gal"><img src="'+g[0]+'" alt="'+aaEsc(g[1])+'" loading="lazy"><figcaption>'+aaEsc(g[2])+'</figcaption></figure>';
+    return '<figure class="svc-gal"><img src="'+window.__aaAsset(g[0])+'" alt="'+aaEsc(g[1])+'" loading="lazy"><figcaption>'+aaEsc(g[2])+'</figcaption></figure>';
   }).join('');
   var cols=[['Design',p.design],['Build',p.build],['Finishing',p.finishing]];
   document.getElementById('prjBreakdown').innerHTML=cols.map(function(c,i){
@@ -3800,7 +3990,15 @@ window.__aaRenderProject=function(slug){
   return true;
 };
 
-/* ---------- multi-page hash router: #/ home, #/about, #/services, #/process, #/contact ---------- */
+/* ==========================================================================
+   Clean-URL router — History API (pushState/popstate), no page reload.
+   Routes mirror WordPress page slugs 1:1 (see bootstrap in <head>):
+   /  /about/  /services/  /services/<service>/  /projects/
+   /projects/<project>/  /process/  /contact/  /privacy-policy/  /terms/
+   Legacy hash URLs (#/about) redirect to the clean URL via replaceState.
+   In WordPress each route becomes a Page; in Elementor, a template per page
+   built from the data-section blocks below.
+   ========================================================================== */
 (function(){
   var TITLES={
     home:'AA Signature Homes — Your Home. Your Vision. Our Signature.',
@@ -3808,7 +4006,7 @@ window.__aaRenderProject=function(slug){
     services:'Services | AA Signature Homes',
     process:'Process | AA Signature Homes',
     contact:'Contact | AA Signature Homes',
-    privacy:'Privacy Policy | AA Signature Homes',
+    'privacy-policy':'Privacy Policy | AA Signature Homes',
     terms:'Terms & Conditions | AA Signature Homes',
     projects:'Projects | AA Signature Homes',
     'services/house-extensions':'House Extensions | AA Signature Homes',
@@ -3818,18 +4016,56 @@ window.__aaRenderProject=function(slug){
     'services/bathrooms':'Bathroom Renovations | AA Signature Homes',
     'services/joinery':'Bespoke Joinery & Finishing | AA Signature Homes'
   };
+  var BASE=window.__aaBase||'/',ROUTES=window.__aaRoutes||[];
   var pages={};
   document.querySelectorAll('.page[data-page]').forEach(function(el){pages[el.getAttribute('data-page')]=el;});
   var current=null,first=true;
-  function routeFromHash(){
-    var m=window.location.hash.match(/^#\/(about|privacy|terms|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)?\/?$/);
-    if(m)return m[1]||'home';
-    return null; /* legacy in-page anchor, e.g. #listings */
+  try{history.scrollRestoration='manual';}catch(e){}
+
+  /* Normalise static asset + internal-link URLs to base-absolute paths so
+     lazy media and links keep resolving after pushState changes the path
+     depth. Source markup stays relative (WordPress/Elementor friendly);
+     route copies on disk use ../ depth prefixes, normalised here too. */
+  document.querySelectorAll('img[src],video[src],source[src],link[href]').forEach(function(el){
+    var attr=el.hasAttribute('src')?'src':'href',v=el.getAttribute(attr),i=v?v.indexOf('assets/'):-1;
+    if(i>-1&&v.indexOf('http')!==0)el.setAttribute(attr,window.__aaAsset(v.slice(i)));
+    var poster=el.getAttribute&&el.getAttribute('poster');
+    if(poster&&poster.indexOf('assets/')>-1)el.setAttribute('poster',window.__aaAsset(poster.slice(poster.indexOf('assets/'))));
+  });
+  function routeFromPath(pathname){
+    var rel=pathname.indexOf(BASE)===0?pathname.slice(BASE.length):pathname.replace(/^\//,'');
+    rel=rel.replace(/\/(?:index\.html)?$/,'').replace(/\/$/,'');
+    if(!rel)return 'home';
+    if(ROUTES.indexOf(rel)>-1)return rel;
+    if(/^projects\/[a-z0-9-]+$/.test(rel))return rel;
+    return null;
+  }
+  function routeFromLink(a){
+    var href=a.getAttribute('href')||'';
+    if(/^(?:https?:|mailto:|tel:)/.test(href))return null;
+    var rel=href.replace(/^(?:\.\.\/|\.\/)+/,'').replace(/\/$/,'');
+    if(!rel)return 'home';
+    if(ROUTES.indexOf(rel)>-1||/^projects\/[a-z0-9-]+$/.test(rel))return rel;
+    return routeFromPath(a.pathname||'');
+  }
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var r=routeFromLink(a);
+    if(r){a.setAttribute('data-route-link',r);a.setAttribute('href',window.__aaUrl(r==='home'?'':r+'/'));}
+  });
+
+  function cleanUrl(route){return BASE+(route==='home'?'':route+'/');}
+  function legacyHashRoute(){
+    var m=window.location.hash.match(/^#\/(about|privacy|privacy-policy|terms|services(?:\/(?:house-extensions|loft-conversions|full-house-refurbishments|kitchens|bathrooms|joinery))?|projects(?:\/[a-z0-9-]+)?|process|contact)?\/?$/);
+    if(!m)return null;
+    return m[1]?(m[1]==='privacy'?'privacy-policy':m[1]):'home';
   }
   function show(route,focusHeading,skipTopScroll){
     var isProject=route.indexOf('projects/')===0;
     var pageKey=isProject?'project-detail':route;
-    if(isProject&&!(window.__aaRenderProject&&window.__aaRenderProject(route.slice(9)))){route='projects';pageKey='projects';isProject=false;try{history.replaceState(null,'','#/projects');}catch(e){}}
+    if(isProject&&!(window.__aaRenderProject&&window.__aaRenderProject(route.slice(9)))){
+      route='projects';pageKey='projects';isProject=false;
+      try{history.replaceState({aaRoute:route},'',cleanUrl(route));}catch(e){}
+    }
     if(!pages[pageKey]){route='home';pageKey='home';isProject=false;}
     Object.keys(pages).forEach(function(k){
       var on=k===pageKey;
@@ -3838,6 +4074,9 @@ window.__aaRenderProject=function(slug){
     });
     document.documentElement.setAttribute('data-route',route);
     document.title=(isProject&&window.__aaProjectTitle)?window.__aaProjectTitle:(TITLES[route]||TITLES.home);
+    var canonical='https://waqar3oo.github.io/aasignaturehomes/'+(route==='home'?'':route+'/');
+    var cl=document.querySelector('link[rel="canonical"]');if(cl)cl.setAttribute('href',canonical);
+    var og=document.querySelector('meta[property="og:url"]');if(og)og.setAttribute('content',canonical);
     var navKey=route.indexOf('services')===0?'services':(isProject?'projects':route);
     document.querySelectorAll('[data-nav]').forEach(function(a){
       var on=a.getAttribute('data-nav')===navKey;
@@ -3860,44 +4099,71 @@ window.__aaRenderProject=function(slug){
     }
     current=route;
   }
-  function onHash(){
-    var r=routeFromHash();
-    if(r===null){
-      /* legacy anchor: show home, then let the browser land on the section */
-      var id=window.location.hash.slice(1),el=id&&document.getElementById(id);
-      if(id&&!el){ /* unknown hash: land on home instead of a blank/broken state */
-        try{history.replaceState(null,'','#/');}catch(e){}
-        show('home',!first);first=false;return;
-      }
-      show('home',false,true); /* anchor landing wins over the route top-scroll */
-      if(el){el.scrollIntoView();if(window.requestAnimationFrame)requestAnimationFrame(function(){if(window.location.hash==='#'+id)el.scrollIntoView();});}
-      first=false;
+  function scrollToAnchor(id){
+    var el=id&&document.getElementById(id);
+    if(el){el.scrollIntoView();if(window.requestAnimationFrame)requestAnimationFrame(function(){el.scrollIntoView();});}
+    return !!el;
+  }
+  function navigate(route,anchorId){
+    var url=cleanUrl(route)+(anchorId?'#'+anchorId:'');
+    try{history.pushState({aaRoute:route},'',url);}catch(e){}
+    show(route,!anchorId,!!anchorId);
+    if(anchorId)scrollToAnchor(anchorId);
+  }
+  /* internal clean-URL links: intercept, pushState, swap page (no reload) */
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest?e.target.closest('a[href]'):null;
+    if(!a||a.target==='_blank'||a.hasAttribute('download'))return;
+    var href=a.getAttribute('href')||'';
+    if(href==='#'){e.preventDefault();return;} /* social placeholders */
+    if(href.charAt(0)==='#'&&href.charAt(1)!=='/'){
+      /* in-page anchor (e.g. #testimonials): home page + section scroll */
+      e.preventDefault();
+      var id=href.slice(1);
+      if(current==='home'&&window.location.hash===href){scrollToAnchor(id);return;}
+      navigate('home',id);
       return;
     }
-    show(r,!first);
-    first=false;
-  }
-  window.addEventListener('hashchange',onHash);
-  /* clicking the page you are already on (nav, logo, footer) returns to its top */
-  document.addEventListener('click',function(e){
-    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
-    if(!a||a.classList.contains('soc-link'))return;
-    var href=a.getAttribute('href');
-    var cur=window.location.hash||'#/';
-    if(href===cur||(href==='#/'&&cur==='#')){
-      e.preventDefault();
+    var route=a.getAttribute('data-route-link')||routeFromLink(a);
+    if(!route)return; /* external / mailto / tel: let the browser handle it */
+    e.preventDefault();
+    if(route===current&&!window.location.hash){
       if(window.__aaCloseMenu)window.__aaCloseMenu();
       var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(href.indexOf('#/')===0)window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
-      else{var el=document.getElementById(href.slice(1));if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth'});}
+      window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+      return;
     }
+    navigate(route);
+  });
+  /* back / forward */
+  window.addEventListener('popstate',function(){
+    var legacy=legacyHashRoute();
+    if(legacy){try{history.replaceState({aaRoute:legacy},'',cleanUrl(legacy));}catch(e){}show(legacy,true);return;}
+    var route=routeFromPath(window.location.pathname)||'home';
+    var id=window.location.hash?window.location.hash.slice(1):'';
+    show(route,false,!!id);
+    if(id)scrollToAnchor(id);
+  });
+  /* manual hash edits / old shared hash links arriving after load */
+  window.addEventListener('hashchange',function(){
+    var legacy=legacyHashRoute();
+    if(legacy){try{history.replaceState({aaRoute:legacy},'',cleanUrl(legacy));}catch(e){}show(legacy,true);return;}
+    var id=window.location.hash.slice(1);
+    if(id&&document.getElementById(id)){show('home',false,true);scrollToAnchor(id);}
   });
   var footTop=document.getElementById('footTop');
   if(footTop)footTop.addEventListener('click',function(){
     var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   });
-  onHash();
+  /* initial route: pathname (clean URL / route-folder file), with the
+     bootstrap having already redirected any legacy hash route */
+  var initial=window.__aaInitialRoute||routeFromPath(window.location.pathname)||'home';
+  var anchorId=(window.location.hash&&window.location.hash.charAt(1)!=='/')?window.location.hash.slice(1):'';
+  if(anchorId&&document.getElementById(anchorId)){show('home',false,true);scrollToAnchor(anchorId);}
+  else show(initial,false);
+  first=false;
 })();
 
 /* contact page form + service preselect from service/project pages */
