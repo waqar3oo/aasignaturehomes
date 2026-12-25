@@ -56,17 +56,27 @@
   document.documentElement.setAttribute('data-route',route);
 })();
 </script>
-<meta name="description" content="AA Signature Homes — UK home renovation and design-and-build in London. House extensions, loft conversions, full house refurbishments, kitchens, bathrooms and bespoke joinery. Your Home. Your Vision. Our Signature.">
+<!-- Social share card (Open Graph + Twitter): link previews on WhatsApp,
+     Facebook, X, LinkedIn etc. Per-page title/description/url are set in
+     each route file and kept in sync by the router on navigation. -->
+<meta name="description" content="UK home renovation and design-and-build in London — extensions, loft conversions, refurbishments, kitchens, bathrooms and bespoke joinery under one coordinated team.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AA Signature Homes">
+<meta property="og:locale" content="en_GB">
 <meta property="og:title" content="AA Signature Homes — Your Home. Your Vision. Our Signature.">
 <meta property="og:description" content="UK home renovation and design-and-build in London — extensions, loft conversions, refurbishments, kitchens, bathrooms and bespoke joinery under one coordinated team.">
 <meta property="og:url" content="https://waqar3oo.github.io/aasignaturehomes/">
-<meta property="og:image" content="https://waqar3oo.github.io/aasignaturehomes/assets/hero-extension.jpg.b64">
+<meta property="og:image" content="https://waqar3oo.github.io/aasignaturehomes/assets/og-share.jpg">
+<meta property="og:image:secure_url" content="https://waqar3oo.github.io/aasignaturehomes/assets/og-share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AA Signature Homes — a London home with a new rear extension opening onto the garden. Your Home. Your Vision. Our Signature.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AA Signature Homes — Your Home. Your Vision. Our Signature.">
-<meta name="twitter:description" content="UK home renovation and design-and-build in London — extensions, lofts, refurbishments, kitchens, bathrooms and bespoke joinery.">
-<meta name="twitter:image" content="https://waqar3oo.github.io/aasignaturehomes/assets/hero-extension.jpg.b64">
+<meta name="twitter:description" content="UK home renovation and design-and-build in London — extensions, loft conversions, refurbishments, kitchens, bathrooms and bespoke joinery under one coordinated team.">
+<meta name="twitter:image" content="https://waqar3oo.github.io/aasignaturehomes/assets/og-share.jpg">
+<meta name="twitter:image:alt" content="AA Signature Homes — a London home with a new rear extension opening onto the garden. Your Home. Your Vision. Our Signature.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -4016,6 +4026,24 @@ window.__aaRenderProject=function(slug){
     'services/bathrooms':'Bathroom Renovations | AA Signature Homes',
     'services/joinery':'Bespoke Joinery & Finishing | AA Signature Homes'
   };
+  /* Per-page meta/share descriptions (kept in sync with each route file's
+     static <head> so crawlers and share cards match the page). */
+  var DESCRIPTIONS={
+    home:'UK home renovation and design-and-build in London — extensions, loft conversions, refurbishments, kitchens, bathrooms and bespoke joinery under one coordinated team.',
+    about:'Meet AA Signature Homes — a London design-and-build team for extensions, loft conversions and full home refurbishments. Your Home. Your Vision. Our Signature.',
+    services:'Explore AA Signature Homes services in London: house extensions, loft conversions, full house refurbishments, kitchens, bathrooms and bespoke joinery.',
+    process:'From first consultation to handover — how AA Signature Homes plans, designs and builds your London home project, step by step.',
+    contact:'Start your project with AA Signature Homes. Tell us about your London extension, loft conversion or refurbishment and we will get back to you.',
+    'privacy-policy':'How AA Signature Homes collects, uses and protects your personal information.',
+    terms:'Terms and conditions for using the AA Signature Homes website and services.',
+    projects:'Recent AA Signature Homes projects across London — extensions, loft conversions, refurbishments, kitchens, bathrooms and bespoke joinery.',
+    'services/house-extensions':'House extensions in London by AA Signature Homes — rear, side-return and wraparound extensions designed and built under one coordinated team.',
+    'services/loft-conversions':'Loft conversions in London by AA Signature Homes — dormer, mansard and hip-to-gable lofts that add light, space and value to your home.',
+    'services/full-house-refurbishments':'Full house refurbishments in London by AA Signature Homes — complete home transformations, designed and built under one coordinated team.',
+    'services/kitchens':'Kitchen renovations in London by AA Signature Homes — bespoke kitchens designed, built and finished to a signature standard.',
+    'services/bathrooms':'Bathroom renovations in London by AA Signature Homes — elegant family bathrooms and ensuites, designed and built end to end.',
+    'services/joinery':'Bespoke joinery in London by AA Signature Homes — fitted wardrobes, dressing rooms, alcove units and fine finishing details.'
+  };
   var BASE=window.__aaBase||'/',ROUTES=window.__aaRoutes||[];
   var pages={};
   document.querySelectorAll('.page[data-page]').forEach(function(el){pages[el.getAttribute('data-page')]=el;});
@@ -4076,7 +4104,15 @@ window.__aaRenderProject=function(slug){
     document.title=(isProject&&window.__aaProjectTitle)?window.__aaProjectTitle:(TITLES[route]||TITLES.home);
     var canonical='https://waqar3oo.github.io/aasignaturehomes/'+(route==='home'?'':route+'/');
     var cl=document.querySelector('link[rel="canonical"]');if(cl)cl.setAttribute('href',canonical);
-    var og=document.querySelector('meta[property="og:url"]');if(og)og.setAttribute('content',canonical);
+    /* keep share-card meta in sync with the visible page */
+    var desc=isProject?DESCRIPTIONS.projects:(DESCRIPTIONS[route]||DESCRIPTIONS.home);
+    function setMeta(sel,val){var el=document.querySelector(sel);if(el)el.setAttribute('content',val);}
+    setMeta('meta[property="og:url"]',canonical);
+    setMeta('meta[property="og:title"]',document.title);
+    setMeta('meta[property="og:description"]',desc);
+    setMeta('meta[name="twitter:title"]',document.title);
+    setMeta('meta[name="twitter:description"]',desc);
+    setMeta('meta[name="description"]',desc);
     var navKey=route.indexOf('services')===0?'services':(isProject?'projects':route);
     document.querySelectorAll('[data-nav]').forEach(function(a){
       var on=a.getAttribute('data-nav')===navKey;
